@@ -65,7 +65,7 @@ input[type=file]{margin-top:8px;max-width:100%}
 </head>
 <body>
 <header id="hd">
-  <div class="top"><span class="t" id="ttl">CCL 鋼捲盤點</span><span class="sy" id="sy">●</span><span class="p" id="pg">—</span></div>
+  <div class="top"><span class="t" id="ttl">CCL 盤點</span><span class="sy" id="sy">●</span><span class="p" id="pg">—</span></div>
   <div class="bar"><i id="pb"></i></div>
   <div class="scan">
     <input id="bc" placeholder="掃描條碼／鋼捲編號／儲位" autocomplete="off" autocapitalize="characters" enterkeyhint="done">
@@ -138,7 +138,8 @@ function zkey(z){if(z==='未設儲位')return'9';if(/^\d\d-\d\d$/.test(z))return
 var CHECK_LOC=false; // 是否判定儲位錯放（改成 true 即恢復）
 var BC_RE=/^ID\d+$/;var LOC_RE=/^[0-9A-Z]{2}-\d{2}[A-Z]\d+$/;
 function reindex(){IDX={};CIDX={};LOCS={};C.items.forEach(function(it,i){IDX[U(it[2])]=i;if(it[3])CIDX[U(it[3])]=i;if(it[1])LOCS[U(it[1])]=1})}
-function find(v){return IDX[v]!=null?IDX[v]:CIDX[v]}
+function LB(){return C.kind==='paint'?{u:'件',id:'料號',nm:'油漆',other:'其他編號'}:{u:'顆',id:'鋼捲編號',nm:'鋼捲',other:'鋼捲編號'}}
+function find(v){return IDX[v]!=null?IDX[v]:(C.kind==='paint'?undefined:CIDX[v])}
 function exFind(v){for(var j=0;j<C.extra.length;j++){if(U(C.extra[j][0])===v||U(C.extra[j][1])===v)return j}return -1}
 function saveAll(){ls(K.cache,C);ls(K.q,Q)}
 
@@ -150,7 +151,7 @@ function api(method,body){
   return fetch(u,opt).then(function(r){if(!r.ok)throw new Error('伺服器回應 '+r.status);return r.text()}).then(function(t){try{return JSON.parse(t)}catch(e){throw new Error('伺服器網址不正確，或 Apps Script 部署的存取權不是「所有人」')}}).then(function(j){if(!j.ok)throw new Error(j.err||'伺服器錯誤');return j});
 }
 function takeState(j){
-  C={name:j.name||'',loadedAt:j.loadedAt||'',items:j.items||[],st:j.st||{},extra:j.extra||[]};
+  C={name:j.name||'',loadedAt:j.loadedAt||'',kind:j.kind||'coil',items:j.items||[],st:j.st||{},extra:j.extra||[]};
   reindex();Q.forEach(applyLocal);saveAll();
 }
 function sync(){
@@ -190,12 +191,12 @@ function beep(ok){try{actx=actx||new(window.AudioContext||window.webkitAudioCont
 function show(cls,txt){var r=$('res');r.className='res '+cls;r.innerHTML=txt}
 function doScan(raw){
   var bc=U(raw);if(!bc)return;
-  if(find(bc)==null&&(LOCS[bc]||LOC_RE.test(bc))){if(!CHECK_LOC){show('loc','這是儲位條碼（目前不判定儲位），請掃鋼捲條碼');beep(false);return}$('cl').value=bc;ls(K.cl,bc);show('loc','📍 現在儲位：'+esc(bc)+'　接著掃這個儲位的鋼捲');beep(true);return}
+  if(find(bc)==null&&(LOCS[bc]||LOC_RE.test(bc))){if(!CHECK_LOC){show('loc','這是儲位條碼（目前不判定儲位），請掃'+LB().nm+'條碼');beep(false);return}$('cl').value=bc;ls(K.cl,bc);show('loc','📍 現在儲位：'+esc(bc)+'　接著掃這個儲位的鋼捲');beep(true);return}
   var cl=CHECK_LOC?U($('cl').value):'';
   if(!C.items.length){show('bad','尚無庫存資料（請確認「設定」已連線，或請生管載入 MES 檔）');beep(false);return}
   var i=find(bc);
   if(i==null){
-    var kind=BC_RE.test(bc)?'條碼':'鋼捲編號';
+    var kind=BC_RE.test(bc)?'條碼':LB().other;
     if(exFind(bc)>=0){show('plus','➕ 盤盈（已記錄過）'+kind+' '+esc(bc));beep(false);return}
     push({bc:bc,m:'s',loc:cl,t:now()});show('plus','➕ 盤盈（帳上無）'+kind+' '+esc(bc));beep(false);return;
   }
@@ -215,7 +216,7 @@ function stat(){
 }
 function render(){
   var S=stat();
-  $('ttl').textContent=C.name?C.name:'CCL 鋼捲盤點';
+  $('ttl').textContent=C.name?C.name:'CCL 盤點';$('q').placeholder='搜尋儲位／條碼／'+LB().id;if(!CHECK_LOC)$('bc').placeholder='掃描條碼'+(C.kind==='paint'?'':'／輸入鋼捲編號');
   $('pg').textContent=C.items.length?S.done+'/'+S.tot:'—';
   $('pb').style.width=(S.tot?S.done/S.tot*100:0)+'%';
   setSync();renderCount();renderSum(S);renderEx();
@@ -231,7 +232,7 @@ function renderCount(){
     var shown=list.filter(function(it){if(onlyOpen&&C.st[U(it[2])])return false;if(q&&(U(it[1])+' '+U(it[2])+' '+U(it[3])).indexOf(q)<0)return false;return true});
     if(!shown.length&&(q||onlyOpen))return;
     var open=openZ[z]||!!q,left=list.length-done;
-    html+='<div class="zone"><div class="zh'+(left===0?' done':'')+'" data-z="'+esc(z)+'"><span class="n">'+(open?'▾ ':'▸ ')+esc(z)+'</span><span class="c">'+list.length+'顆｜已'+done+'｜未<b>'+left+'</b>｜'+fmt(qty)+'kg</span></div>';
+    html+='<div class="zone"><div class="zh'+(left===0?' done':'')+'" data-z="'+esc(z)+'"><span class="n">'+(open?'▾ ':'▸ ')+esc(z)+'</span><span class="c">'+list.length+LB().u+'｜已'+done+'｜未<b>'+left+'</b>｜'+fmt(qty)+'kg</span></div>';
     if(open)shown.forEach(function(it){
       var bc=U(it[2]),x=C.st[bc],cls='',tg='';
       if(x){var le=locErr(it);cls=le?'e':x[0];tg=le?'<span class="tag e">儲位錯</span>':(x[0]==='s'?'<span class="tag s">掃</span>':'<span class="tag k">勾</span>')}
@@ -246,28 +247,28 @@ function checks(){
   var cnt={},dup=0,mis=0,nol=0,qa=0,na=0;
   C.items.forEach(function(it){var b=U(it[2]);cnt[b]=(cnt[b]||0)+1;if(it[5]!=null&&it[5]!==it[4])mis++;if(!it[1])nol++;qa+=it[4];na+=(it[5]==null?it[4]:it[5])});
   for(var k in cnt)if(cnt[k]>1)dup+=cnt[k];
-  return[{n:'鋼捲顆數',v:C.items.length,ok:true},{n:'庫存數量合計 kg',v:fmt(qa),ok:true},{n:'淨重合計 kg',v:fmt(na),ok:qa===na},{n:'庫存數量≠淨重',v:mis+' 筆',ok:mis===0},{n:'條碼重複',v:dup+' 筆',ok:dup===0},{n:'未設儲位',v:nol+' 筆',ok:nol===0}];
+  var P=C.kind==='paint';return[{n:LB().nm+LB().u+'數',v:C.items.length,ok:true},{n:'庫存數量合計 kg',v:fmt(qa),ok:true}].concat(P?[]:[{n:'淨重合計 kg',v:fmt(na),ok:qa===na},{n:'庫存數量≠淨重',v:mis+' 筆',ok:mis===0}]).concat([{n:'條碼重複',v:dup+' 筆',ok:dup===0},{n:'未設儲位',v:nol+' 筆',ok:nol===0}]);
 }
 function renderSum(S){
   if(!C.items.length){$('t-sum').innerHTML='<div class="card">尚無資料</div>';return}
   var v,vc;
-  if(S.left===0&&S.plus===0){v='✔ 帳實相符，無盈虧';vc='ok'}else if(S.left===0){v='⚠ 盤盈 '+S.plus+' 顆，請複盤';vc='bad'}else{v='盤點中：未盤 '+S.left+' 顆'+(S.plus?'、盤盈 '+S.plus+' 顆':'');vc='bad'}
+  if(S.left===0&&S.plus===0){v='✔ 帳實相符，無盈虧';vc='ok'}else if(S.left===0){v='⚠ 盤盈 '+S.plus+' '+LB().u+'，請複盤';vc='bad'}else{v='盤點中：未盤 '+S.left+' '+LB().u+(S.plus?'、盤盈 '+S.plus+' '+LB().u:'');vc='bad'}
   var h='<div class="card"><div class="big '+vc+'">'+v+'</div><div class="mute" style="margin-top:6px">所有手機的資料即時合併。盤點結束時「未盤」即為盤虧。</div></div>';
-  h+='<div class="card"><h3>盤點結果</h3><table><tr><th>項目</th><th class="n">顆數</th><th class="n">數量kg</th></tr><tr><td>帳面應盤</td><td class="n">'+S.tot+'</td><td class="n">'+fmt(S.qa)+'</td></tr><tr><td>已盤（掃描）</td><td class="n">'+S.s+'</td><td></td></tr><tr><td>已盤（打勾）</td><td class="n">'+S.k+'</td><td></td></tr><tr><td>已盤合計</td><td class="n">'+S.done+'</td><td class="n">'+fmt(S.qd)+'</td></tr><tr class="rd"><td class="badt">未盤（盤虧）</td><td class="n badt">'+S.left+'</td><td class="n badt">'+fmt(S.qa-S.qd)+'</td></tr><tr class="yl"><td style="color:var(--plus)">盤盈（帳上無）</td><td class="n">'+S.plus+'</td><td class="n">—</td></tr>'+(CHECK_LOC?'<tr><td style="color:var(--warn)">儲位錯放</td><td class="n">'+S.le+'</td><td></td></tr>':'')+'</table></div>';
+  h+='<div class="card"><h3>盤點結果</h3><table><tr><th>項目</th><th class="n">'+LB().u+'數</th><th class="n">數量kg</th></tr><tr><td>帳面應盤</td><td class="n">'+S.tot+'</td><td class="n">'+fmt(S.qa)+'</td></tr><tr><td>已盤（掃描）</td><td class="n">'+S.s+'</td><td></td></tr><tr><td>已盤（打勾）</td><td class="n">'+S.k+'</td><td></td></tr><tr><td>已盤合計</td><td class="n">'+S.done+'</td><td class="n">'+fmt(S.qd)+'</td></tr><tr class="rd"><td class="badt">未盤（盤虧）</td><td class="n badt">'+S.left+'</td><td class="n badt">'+fmt(S.qa-S.qd)+'</td></tr><tr class="yl"><td style="color:var(--plus)">盤盈（帳上無）</td><td class="n">'+S.plus+'</td><td class="n">—</td></tr>'+(CHECK_LOC?'<tr><td style="color:var(--warn)">儲位錯放</td><td class="n">'+S.le+'</td><td></td></tr>':'')+'</table></div>';
   h+='<div class="card chk"><h3>資料核對（MES）</h3><table>'+checks().map(function(x){return'<tr><td>'+x.n+'</td><td class="n">'+x.v+'</td><td class="'+(x.ok?'okt':'badt')+'">'+(x.ok?'✔':'⚠')+'</td></tr>'}).join('')+'</table></div>';
   $('t-sum').innerHTML=h;
 }
 function renderEx(){
   if(!C.items.length){$('t-ex').innerHTML='<div class="card">尚無資料</div>';return}
-  var h='<div class="card"><h3 style="color:var(--plus)">➕ 盤盈（帳上無）'+C.extra.length+'</h3>'+(C.extra.length?'<table><tr><th>條碼</th><th>鋼捲編號</th><th>儲位</th><th></th></tr>'+C.extra.map(function(x){return'<tr class="yl"><td>'+esc(x[0])+'</td><td>'+esc(x[1])+'</td><td>'+esc(x[2])+'</td><td><button class="btn r" style="padding:3px 7px" data-rx="'+esc(U(x[0]||x[1]))+'">刪</button></td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
+  var h='<div class="card"><h3 style="color:var(--plus)">➕ 盤盈（帳上無）'+C.extra.length+'</h3>'+(C.extra.length?'<table><tr><th>條碼</th><th>'+LB().other+'</th><th>儲位</th><th></th></tr>'+C.extra.map(function(x){return'<tr class="yl"><td>'+esc(x[0])+'</td><td>'+esc(x[1])+'</td><td>'+esc(x[2])+'</td><td><button class="btn r" style="padding:3px 7px" data-rx="'+esc(U(x[0]||x[1]))+'">刪</button></td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
   var un=C.items.filter(function(it){return!C.st[U(it[2])]});
-  h+='<div class="card"><h3 class="badt">✖ 未盤（盤虧）'+un.length+'</h3>'+(un.length?'<table><tr><th>儲位</th><th>鋼捲編號</th><th>條碼</th><th class="n">數量</th></tr>'+un.map(function(it){return'<tr class="rd"><td>'+esc(it[1]||'未設')+'</td><td>'+esc(it[3])+'</td><td>'+esc(it[2])+'</td><td class="n">'+fmt(it[4])+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
+  h+='<div class="card"><h3 class="badt">✖ 未盤（盤虧）'+un.length+'</h3>'+(un.length?'<table><tr><th>儲位</th><th>'+LB().id+'</th><th>條碼</th><th class="n">數量</th></tr>'+un.map(function(it){return'<tr class="rd"><td>'+esc(it[1]||'未設')+'</td><td>'+esc(it[3])+'</td><td>'+esc(it[2])+'</td><td class="n">'+fmt(it[4])+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
   var le=C.items.filter(locErr);
   if(CHECK_LOC)h+='<div class="card"><h3 style="color:var(--warn)">⚠ 儲位錯放 '+le.length+'</h3>'+(le.length?'<table><tr><th>鋼捲</th><th>帳上</th><th>實際</th></tr>'+le.map(function(it){return'<tr><td>'+esc(it[3])+'</td><td>'+esc(it[1]||'未設')+'</td><td>'+esc(C.st[U(it[2])][2])+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
   var mis=C.items.filter(function(it){return it[5]!=null&&it[5]!==it[4]});
-  h+='<div class="card"><h3 style="color:var(--warn)">⚠ 庫存數量≠淨重 '+mis.length+'</h3>'+(mis.length?'<table><tr><th>鋼捲</th><th class="n">數量</th><th class="n">淨重</th></tr>'+mis.map(function(it){return'<tr><td>'+esc(it[3])+'</td><td class="n">'+fmt(it[4])+'</td><td class="n">'+fmt(it[5])+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
+  if(C.kind!=='paint')h+='<div class="card"><h3 style="color:var(--warn)">⚠ 庫存數量≠淨重 '+mis.length+'</h3>'+(mis.length?'<table><tr><th>鋼捲</th><th class="n">數量</th><th class="n">淨重</th></tr>'+mis.map(function(it){return'<tr><td>'+esc(it[3])+'</td><td class="n">'+fmt(it[4])+'</td><td class="n">'+fmt(it[5])+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
   var nol=C.items.filter(function(it){return!it[1]});
-  h+='<div class="card"><h3 style="color:var(--warn)">⚠ 未設儲位 '+nol.length+'</h3>'+(nol.length?'<table><tr><th>鋼捲</th><th>條碼</th><th class="n">數量</th></tr>'+nol.map(function(it){return'<tr><td>'+esc(it[3])+'</td><td>'+esc(it[2])+'</td><td class="n">'+fmt(it[4])+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
+  h+='<div class="card"><h3 style="color:var(--warn)">⚠ 未設儲位 '+nol.length+'</h3>'+(nol.length?'<table><tr><th>'+LB().id+'</th><th>條碼</th><th class="n">數量</th></tr>'+nol.map(function(it){return'<tr><td>'+esc(it[3])+'</td><td>'+esc(it[2])+'</td><td class="n">'+fmt(it[4])+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
   $('t-ex').innerHTML=h;
 }
 
@@ -280,6 +281,7 @@ function parseMES(buf,onlyCCL){
   var h=a[hi].map(function(x){return String(x==null?'':x).trim()});
   function cols(n){var r=[];h.forEach(function(x,i){if(x===n)r.push(i)});return r}
   var CL={wh:cols('倉庫名稱'),loc:cols('儲位代碼'),bc:cols('條碼'),qty:cols('庫存數量'),coil:cols('鋼捲編號'),nw:cols('淨重')};
+  var kind=(!CL.coil.length&&!CL.nw.length)?'paint':'coil';if(kind==='paint')CL.coil=cols('料號');
   ['loc','bc','qty'].forEach(function(k){if(!CL[k].length)throw new Error('找不到欄位：'+{loc:'儲位代碼',bc:'條碼',qty:'庫存數量'}[k])});
   function first(r,ix){for(var j=0;j<ix.length;j++){var v=r[ix[j]];if(v!=null&&String(v).trim()!=='')return v}return null}
   var out=[],skip=0;
@@ -288,22 +290,22 @@ function parseMES(buf,onlyCCL){
     var loc=String(first(row,CL.loc)||'').trim(),nw=first(row,CL.nw);
     out.push([zoneOf(loc),loc,U(bc),String(first(row,CL.coil)||''),N(first(row,CL.qty)),nw==null?null:N(nw),wh])}
   out.sort(function(x,y){var a1=zkey(x[0]),b1=zkey(y[0]);if(a1!==b1)return a1<b1?-1:1;if(x[1]!==y[1])return x[1]<y[1]?-1:1;return x[2]<y[2]?-1:1});
-  return{items:out,skip:skip};
+  return{items:out,skip:skip,kind:kind};
 }
 
 /* ---------- 匯出 ---------- */
 function exportX(){
   if(!C.items.length){alert('尚無資料');return}
-  var S=stat(),det=[['區碼','儲位','條碼','鋼捲編號','庫存數量kg','結果','方式','盤點時間','實際儲位','盤點人員']];
+  var S=stat(),det=[['區碼','儲位','條碼',LB().id,'庫存數量kg','結果','方式','盤點時間','實際儲位','盤點人員']];
   C.items.forEach(function(it){var x=C.st[U(it[2])];det.push([it[0],it[1],it[2],it[3],it[4],x?(locErr(it)?'已盤-儲位錯':'已盤'):'未盤(盤虧)',x?(x[0]==='s'?'掃描':'打勾'):'',x?x[1]:'',x?x[2]:'',x?x[3]:''])});
-  var plus=[['條碼','鋼捲編號','實際儲位','掃描時間','盤點人員']].concat(C.extra);
-  var sum=[['項目','顆數','數量kg'],['帳面應盤',S.tot,S.qa],['已盤',S.done,S.qd],['未盤(盤虧)',S.left,S.qa-S.qd],['盤盈',S.plus,''],['儲位錯放',S.le,''],[],['盤點名稱',C.name,''],['匯出時間',now(),'']];
+  var plus=[['條碼',LB().other,'實際儲位','掃描時間','盤點人員']].concat(C.extra);
+  var sum=[['項目',LB().u+'數','數量kg'],['帳面應盤',S.tot,S.qa],['已盤',S.done,S.qd],['未盤(盤虧)',S.left,S.qa-S.qd],['盤盈',S.plus,''],['儲位錯放',S.le,''],[],['盤點名稱',C.name,''],['匯出時間',now(),'']];
   var wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(det),'盤點明細');
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(plus),'盤盈');
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sum),'總覽');
   var d=new Date(),p=function(x){return('0'+x).slice(-2)};
-  XLSX.writeFile(wb,'鋼捲盤點結果_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())+'.xlsx');
+  XLSX.writeFile(wb,LB().nm+'盤點結果_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())+'.xlsx');
 }
 
 /* ---------- 事件 ---------- */
@@ -314,7 +316,7 @@ $('zones').addEventListener('click',function(e){var zh=e.target.closest('.zh');i
 $('zones').addEventListener('change',function(e){
   var t=e.target;if(t.type!=='checkbox')return;var bc=t.getAttribute('data-bc'),it=C.items[IDX[bc]];
   if(t.checked){push({bc:bc,m:'k',loc:'',t:now()});show('ok','✔ 打勾　'+esc(it[1])+'　'+esc(it[3]))}
-  else{if(C.st[bc]&&C.st[bc][0]==='s'&&!confirm('這顆是掃描盤到的，確定取消？')){t.checked=true;return}push({bc:bc,m:'u',loc:'',t:now()});show('','已取消　'+esc(it[3]))}
+  else{if(C.st[bc]&&C.st[bc][0]==='s'&&!confirm('這'+LB().u+'是掃描盤到的，確定取消？')){t.checked=true;return}push({bc:bc,m:'u',loc:'',t:now()});show('','已取消　'+esc(it[3]))}
 });
 $('t-ex').addEventListener('click',function(e){var b=e.target.getAttribute('data-rx');if(b&&confirm('刪除這筆盤盈？'))push({bc:b,m:'u',loc:'',t:now()})});
 $('q').addEventListener('input',renderCount);
@@ -328,7 +330,7 @@ $('sSave').addEventListener('click',function(){
   var changed=api!==CFG.api;CFG={api:api,key:key,user:user};ls(K.cfg,CFG);
   if(changed){C={name:'',loadedAt:'',items:[],st:{},extra:[]};reindex()}
   lastErr='';$('sMsg').textContent='連線中…';
-  sync().then(function(){$('sMsg').innerHTML=lastErr?'<b class="badt">⚠ '+esc(lastErr)+'</b>':'<b class="okt">✔ 連線成功，共 '+C.items.length+' 顆</b>';if(!lastErr&&C.items.length){tab('count');$('bc').focus()}});
+  sync().then(function(){$('sMsg').innerHTML=lastErr?'<b class="badt">⚠ '+esc(lastErr)+'</b>':'<b class="okt">✔ 連線成功，共 '+C.items.length+' '+LB().u+'</b>';if(!lastErr&&C.items.length){tab('count');$('bc').focus()}});
 });
 $('sNow').addEventListener('click',function(){sync()});
 $('exp').addEventListener('click',exportX);
@@ -340,10 +342,10 @@ $('fmes').addEventListener('change',function(){
   $('loadmsg').textContent='讀取中…';
   var rd=new FileReader();rd.onload=function(){
     try{var r=parseMES(new Uint8Array(rd.result),$('onlyccl').checked)}catch(err){$('loadmsg').innerHTML='<b class="badt">⚠ '+esc(err.message)+'</b>';return}
-    if(!confirm('將載入 '+r.items.length+' 顆鋼捲'+(r.skip?'（排除非 CCL '+r.skip+' 顆）':'')+'，並開始新的一次盤點。\n目前的盤點紀錄會封存。確定？'))return;
+    var u=r.kind==='paint'?'件':'顆';if(!confirm('偵測為「'+(r.kind==='paint'?'油漆':'鋼捲')+'」庫存。\n將載入 '+r.items.length+' '+u+(r.skip?'（排除非 CCL '+r.skip+' '+u+'）':'')+'，並開始新的一次盤點。\n目前的盤點紀錄會封存。確定？'))return;
     $('loadmsg').textContent='上傳中…（約 10～30 秒）';
     var name=f.name.replace(/\.[^.]+$/,'');
-    api('POST',{action:'load',key:ak,name:name,items:r.items}).then(function(j){takeState(j);openZ={};render();$('loadmsg').innerHTML='<b class="okt">✔ 已載入 '+C.items.length+' 顆，所有手機下次同步就會更新</b>'})
+    api('POST',{action:'load',key:ak,name:name,kind:r.kind,items:r.items}).then(function(j){takeState(j);openZ={};render();$('loadmsg').innerHTML='<b class="okt">✔ 已載入 '+C.items.length+' '+LB().u+'（'+LB().nm+'），所有手機下次同步就會更新</b>'})
       .catch(function(e){$('loadmsg').innerHTML='<b class="badt">⚠ '+esc(e.message)+'</b>'});
   };rd.readAsArrayBuffer(f);inp.value='';
 });
