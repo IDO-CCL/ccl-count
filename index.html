@@ -324,6 +324,7 @@ $('sNow').addEventListener('click',function(){sync()});
 $('exp').addEventListener('click',exportX);
 $('fmes').addEventListener('change',function(){
   var f=this.files[0],inp=this;if(!f)return;
+  if(!CFG.api){$('loadmsg').innerHTML='<b class="badt">⚠ 這台電腦還沒連線：請先在本頁最上方「連線設定」填入伺服器網址與存取碼，按「儲存並連線」，再選檔案</b>';inp.value='';return}
   var ak=$('aKey').value.trim();if(!ak){$('loadmsg').innerHTML='<b class="badt">⚠ 請先輸入管理碼</b>';inp.value='';return}
   if(Q.length){$('loadmsg').innerHTML='<b class="badt">⚠ 還有 '+Q.length+' 筆未上傳，請先同步</b>';inp.value='';return}
   $('loadmsg').textContent='讀取中…';
