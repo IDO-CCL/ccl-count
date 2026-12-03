@@ -284,17 +284,25 @@ function renderEx(){
 }
 
 /* ---------- 盤點動作 ---------- */
+function scanToCoil(ci){
+  var q=U(ci.value);if(!BC_RE.test(q))return;
+  var i=BC[q];
+  if(i==null){show('bad','帳上查無條碼 '+esc(q)+'，若確實在此儲位，輸入重量後可登錄為盤盈');beep(false);return}
+  var it=C.items[i];ci.value=it[3]||q;ci.setAttribute('data-how','掃描');
+  var x=C.st[it[8]];
+  show(x?'warn':'loc',esc(q)+' → <b>'+esc(it[3])+'</b>'+(x?'　已盤過 '+fmt(x[0])+' kg':'　請輸入重量')+(it[1]?'<br><span class="mute">帳面儲位：'+esc(it[1])+'</span>':''));beep(!x);
+}
 function coilAdd(loc){
   var f=loc||'_',ci=document.querySelector('[data-f="c-'+f+'"]'),wi=document.querySelector('[data-f="cw-'+f+'"]');
-  var q=U(ci.value),w=N(wi.value);
+  scanToCoil(ci);var how=ci.getAttribute('data-how')||'';var q=U(ci.value),w=N(wi.value);
   if(!q){ci.focus();return}
   if(w==null||w<=0){show('bad','請輸入重量');beep(false);wi.focus();return}
   var i=find(q);
-  function clr(){ci.value='';wi.value=''}
+  function clr(){ci.value='';wi.value='';ci.removeAttribute('data-how')}
   if(i!=null){
     var it=C.items[i],x=C.st[it[8]];
     if(x&&!confirm(it[3]+' 已盤過（'+fmt(x[0])+' kg，'+x[3]+'）。要改成 '+fmt(w)+' kg 嗎？'))return;
-    clr();push({k:it[8],q:q,m:'s',loc:loc,w:w,how:BC_RE.test(q)?'掃描':'輸入'});
+    clr();push({k:it[8],q:q,m:'s',loc:loc,w:w,how:how||(BC_RE.test(q)?'掃描':'輸入')});
     var r=resOf(it,w),note=U(it[1])!==U(loc)?'<br><span class="mute">帳面儲位：'+esc(it[1]||'未設')+'</span>':'';
     if(/重量不同/.test(r)){show('warn','⚠ '+esc(it[3])+'　'+fmt(w)+' kg，與帳面 '+fmt(book(it))+' kg 不同，請再確認'+note);beep(false)}
     else{show('ok','✔ '+esc(it[3])+'　'+fmt(w)+' kg'+note);beep(true)}
@@ -374,10 +382,11 @@ $('cv').addEventListener('click',function(e){
   if((a=t.getAttribute('data-add'))!=null)return paintAdd(a);
   if((a=t.getAttribute('data-cadd'))!=null)return coilAdd(a);
 });
+$('cv').addEventListener('input',function(e){var f=e.target.getAttribute('data-f')||'';if(f.indexOf('c-')===0&&e.target.getAttribute('data-how')&&!BC_RE.test(U(e.target.value)))e.target.removeAttribute('data-how')});
 $('cv').addEventListener('change',function(e){if(e.target.getAttribute('data-sb')){VIEW.showBook[VIEW.z]=e.target.checked;render()}});
 $('cv').addEventListener('keydown',function(e){
   if(e.key!=='Enter'&&e.keyCode!==13)return;var t=e.target,f=t.getAttribute('data-f')||'';e.preventDefault();
-  if(f.indexOf('c-')===0){var w=document.querySelector('[data-f="cw-'+f.slice(2)+'"]');if(w)w.focus();return}
+  if(f.indexOf('c-')===0){scanToCoil(t);var w=document.querySelector('[data-f="cw-'+f.slice(2)+'"]');if(w)w.focus();return}
   if(f.indexOf('cw-')===0)return coilAdd(t.getAttribute('data-loc'));
   if(f.indexOf('w-')===0)return paintOk(f.slice(2));
   if(f.indexOf('pn-')===0){var w2=document.querySelector('[data-f="w-'+f.slice(3)+'"]');if(w2)w2.focus();return}
