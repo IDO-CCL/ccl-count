@@ -84,6 +84,7 @@ tr.yl td{background:#fff3a0}tr.rd td{background:#f8d0d0}tr.or td{background:#ffe
 .add{display:flex;gap:5px;padding:7px 8px;border-top:1px dashed var(--line);background:#fafbfc}
 .add input:not(.wt){flex:1;min-width:0;padding:7px 6px;border:1px solid var(--line);border-radius:5px;font-size:16px}
 .btn.sm{padding:6px 9px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}.chip{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 7px;font-size:13px;font-weight:700;color:var(--ink)}.chip small{display:block;font-size:10px;font-weight:400;color:var(--mute)}.chip.part{background:#fff8e1;border-color:#f0c36d}.chip.done{background:var(--okbg);border-color:#8fd0a8}
 .add{flex-wrap:wrap}.add input.nt,.pi input.nt{flex:1 1 100%;width:100%;padding:6px;border:1px solid var(--line);border-radius:5px;font-size:14px;margin-top:4px;font-weight:400}
 </style>
 </head>
@@ -241,10 +242,11 @@ function renderCount(){
   var z=VIEW.z,L=locs(G.g[z]),sb=!!VIEW.showBook[z];
   var d=G.g[z].filter(function(it){return C.st[it[8]]}).length;
   h='<div class="zbar"><button class="btn g" data-back="1">← 全部區域</button><b>'+esc(z)+' 區</b><span>'+d+'/'+G.g[z].length+' '+LB().u+'</span>'+(P()?'':'<label class="tg"><input type="checkbox" data-sb="1"'+(sb?' checked':'')+'>帳面</label>')+'</div>';
+  h+='<div class="chips">'+L.o.map(function(loc){var it=L.g[loc],dn=it.filter(function(x){return C.st[x[8]]}).length;return'<button class="chip'+(dn===it.length?' done':dn?' part':'')+'" data-jump="'+esc(loc)+'">'+esc(loc.replace(z,'')||loc)+'<small>'+dn+'/'+it.length+'</small></button>'}).join('')+'</div>';
   L.o.forEach(function(loc){
     var items=L.g[loc],dn=items.filter(function(it){return C.st[it[8]]}).length,lk=loc==='（未設儲位）'?'':loc;
     var ex=C.extra.filter(function(x){return U(x[3])===U(lk)});
-    h+='<div class="lc"><div class="lh"><b>'+esc(loc)+'</b><span>應盤 '+items.length+'｜已盤 '+dn+(ex.length?'｜盤盈 '+ex.length:'')+'</span></div>';
+    h+='<div class="lc" id="L-'+esc(loc)+'"><div class="lh"><b>'+esc(loc)+'</b><span>應盤 '+items.length+'｜已盤 '+dn+(ex.length?'｜盤盈 '+ex.length:'')+'</span></div>';
     if(P()){
       items.forEach(function(it){var x=C.st[it[8]],k=esc(it[8]);
         h+='<div class="pr'+(x?(/不同/.test(x[5])?' e':' s'):'')+'"><div class="pi"><input data-f="pn-'+k+'" value="'+esc(x&&x[4]?x[4]:it[3])+'" autocapitalize="characters"><small>'+esc(it[4])+(it[2]?' · '+esc(it[2]):' · 無條碼')+'</small><input class="nt" data-f="nt-'+k+'" placeholder="備註（選填）" value="'+esc(x&&x[6]?x[6]:'')+'"></div>'+
@@ -383,6 +385,7 @@ $('cv').addEventListener('click',function(e){
   var t=e.target.closest('button,[data-z]');if(!t)return;
   if(t.getAttribute('data-z')){VIEW.z=t.getAttribute('data-z');render();window.scrollTo(0,0);return}
   if(t.getAttribute('data-back')){VIEW.z=null;render();return}
+  if(t.getAttribute('data-jump')){var el=document.getElementById('L-'+t.getAttribute('data-jump'));if(el){var y=el.getBoundingClientRect().top+window.pageYOffset-($('hd').offsetHeight+$('nv').offsetHeight+50);window.scrollTo(0,y);var ci=el.querySelector('input');if(ci)ci.focus()}return}
   var a;
   if((a=t.getAttribute('data-ok'))!=null)return paintOk(a);
   if((a=t.getAttribute('data-un'))!=null){var it=C.items[BY[a]];if(confirm('取消「'+it[3]+'」的盤點紀錄？'))push({k:a,q:it[2],m:'u',loc:it[1]});return}
