@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#0b5cad">
 <meta name="robots" content="noindex">
-<title>CCL 鋼捲盤點</title>
+<title>CCL 盤點</title>
 <style>
 :root{--bg:#f4f6f8;--card:#fff;--ink:#1d2733;--mute:#6b7785;--line:#dde3e9;--pri:#0b5cad;--ok:#1d8a4a;--okbg:#e6f4ec;--bad:#c0392b;--badbg:#fdecea;--warn:#b86e00;--warnbg:#fff3e0;--plus:#7a5c00;--plusbg:#fff3a0;--zone:#e3f1ef}
 *{box-sizing:border-box}
@@ -21,7 +21,7 @@ header{position:sticky;top:0;z-index:10;background:var(--pri);color:#fff;padding
 #bc{flex:1}
 #cl{width:86px}
 .res{margin-top:6px;border-radius:6px;padding:6px 8px;font-weight:700;font-size:14px;background:rgba(255,255,255,.15);min-height:32px}
-.res.ok{background:var(--okbg);color:var(--ok)}.res.bad{background:var(--badbg);color:var(--bad)}.res.warn{background:var(--warnbg);color:var(--warn)}.res.plus{background:var(--plusbg);color:var(--plus)}.res.loc{background:#e3f1ef;color:#0b5c55}
+.res.ok{background:var(--okbg);color:var(--ok)}.res.bad{background:var(--badbg);color:var(--bad)}.res.warn{background:var(--warnbg);color:var(--warn)}.res.plus{background:var(--plusbg);color:var(--plus)}
 nav{display:flex;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:var(--hh,118px);z-index:9}
 nav button{flex:1;border:0;background:none;padding:9px 0;font-size:14px;color:var(--mute);border-bottom:3px solid transparent}
 nav button.on{color:var(--pri);border-color:var(--pri);font-weight:700}
@@ -38,7 +38,7 @@ main{padding:6px}
 .row .b small{display:block;color:var(--mute);font-size:11px}
 .row .q{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
 .row input{width:24px;height:24px;margin:0 auto;display:block;accent-color:var(--ok)}
-.row.s{background:var(--okbg)}tr.yl td{background:#fff3a0}tr.rd td{background:#f8d0d0}.row.k{background:#f0f7f2}.row.e{background:var(--warnbg)}
+.row.s{background:var(--okbg)}.row.k{background:#f0f7f2}.row.e{background:var(--warnbg)}
 .tag{display:inline-block;font-size:11px;padding:0 4px;border-radius:3px;font-weight:700;margin-left:3px}
 .tag.s{background:var(--ok);color:#fff}.tag.k{background:#58a776;color:#fff}.tag.e{background:var(--warn);color:#fff}
 .tools{display:flex;gap:6px;margin-bottom:6px}
@@ -58,20 +58,40 @@ h3{margin:0 0 6px;font-size:15px}
 label.opt{display:flex;gap:6px;align-items:center;margin:6px 0}
 .sy{font-size:11px;font-weight:700;padding:1px 6px;border-radius:9px;background:rgba(255,255,255,.2);white-space:nowrap}
 .sy.ok{background:#7ee2a8;color:#0b3d22}.sy.wait{background:#ffd27a;color:#5a3a00}.sy.bad{background:#ff9b8f;color:#5a0c05}
+#fd{flex:1}
+.res.loc{background:#e3f1ef;color:#0b5c55}
 label.fl{display:block;margin:8px 0 0;font-size:13px;color:var(--mute)}
 label.fl input{display:block;width:100%;margin-top:3px;padding:9px 8px;border:1px solid var(--line);border-radius:6px;font-size:16px;color:var(--ink)}
 input[type=file]{margin-top:8px;max-width:100%}
+tr.yl td{background:#fff3a0}tr.rd td{background:#f8d0d0}tr.or td{background:#ffe0b2}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.zc{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 4px;font-size:15px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink)}
+.zc span{font-size:12px;color:var(--mute)}.zc.part{background:#fff8e1;border-color:#f0c36d}.zc.done{background:var(--okbg);border-color:#8fd0a8}
+.zbar{display:flex;align-items:center;gap:8px;margin-bottom:6px;position:sticky;top:calc(var(--hh,110px) + 40px);background:var(--bg);padding:4px 0;z-index:5}
+.zbar b{font-size:16px}.zbar span{color:var(--mute);font-size:13px;flex:1}.zbar .btn{padding:6px 10px}
+.tg{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:3px}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.lh{display:flex;justify-content:space-between;align-items:center;padding:7px 8px;background:var(--zone)}
+.lh b{font-size:15px}.lh span{font-size:12px;color:var(--mute)}
+.er{display:flex;align-items:center;gap:6px;padding:6px 8px;border-top:1px solid var(--line);font-size:14px}
+.er span:first-child{flex:1}.er .q{font-variant-numeric:tabular-nums}
+.er.s{background:var(--okbg)}.er.e{background:#ffe0b2}.er.yl{background:#fff3a0}.er.bk{color:var(--mute)}
+.pr{display:flex;align-items:center;gap:5px;padding:6px 8px;border-top:1px solid var(--line)}
+.pr.s{background:var(--okbg)}.pr.e{background:#ffe0b2}
+.pi{flex:1;min-width:0}.pi input{width:100%;padding:6px;border:1px solid var(--line);border-radius:5px;font-size:15px;font-weight:600}
+.pi small{display:block;color:var(--mute);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wt{width:74px;padding:7px 6px;border:1px solid var(--line);border-radius:5px;font-size:16px;text-align:right}
+.add{display:flex;gap:5px;padding:7px 8px;border-top:1px dashed var(--line);background:#fafbfc}
+.add input:not(.wt){flex:1;min-width:0;padding:7px 6px;border:1px solid var(--line);border-radius:5px;font-size:16px}
+.btn.sm{padding:6px 9px;font-size:13px}
 </style>
 </head>
 <body>
 <header id="hd">
   <div class="top"><span class="t" id="ttl">CCL 盤點</span><span class="sy" id="sy">●</span><span class="p" id="pg">—</span></div>
   <div class="bar"><i id="pb"></i></div>
-  <div class="scan">
-    <input id="bc" placeholder="掃描條碼／鋼捲編號／儲位" autocomplete="off" autocapitalize="characters" enterkeyhint="done">
-    <input id="cl" placeholder="現在儲位" autocomplete="off" autocapitalize="characters" title="選填：填入後會比對儲位">
-  </div>
-  <div class="res" id="res">游標放在條碼欄，用條碼槍掃描</div>
+  <div class="scan"><input id="fd" placeholder="掃描條碼／輸入編號（快速定位）" autocomplete="off" autocapitalize="characters" enterkeyhint="search"></div>
+  <div class="res" id="res">點選區域開始盤點，或掃描條碼快速定位</div>
 </header>
 <nav id="nv">
   <button data-t="count" class="on">盤點</button>
@@ -80,16 +100,13 @@ input[type=file]{margin-top:8px;max-width:100%}
   <button data-t="set">設定</button>
 </nav>
 <main>
-  <section id="t-count">
-    <div class="tools"><input id="q" placeholder="搜尋儲位／條碼／鋼捲編號"><button class="btn g" id="fx">只看未盤</button></div>
-    <div id="zones"></div>
-  </section>
+  <section id="t-count"><div id="cv"></div></section>
   <section id="t-sum" class="hide"></section>
   <section id="t-ex" class="hide"></section>
   <section id="t-set" class="hide">
     <div class="card">
       <h3>連線設定</h3>
-      <div class="mute">第一次使用請由生管提供「伺服器網址」與「存取碼」，或直接點生管給的設定連結。</div>
+      <div class="mute">第一次使用請由生管提供「伺服器網址」與「存取碼」，或直接點生管給的設定連結／QR Code。</div>
       <label class="fl">伺服器網址<input id="sApi" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></label>
       <label class="fl">存取碼<input id="sKey" autocomplete="off" autocapitalize="characters"></label>
       <label class="fl">盤點人員<input id="sUser" placeholder="姓名" autocomplete="off"></label>
@@ -103,15 +120,13 @@ input[type=file]{margin-top:8px;max-width:100%}
     </div>
     <div class="card">
       <h3>匯出盤點結果</h3>
-      <div class="mute">產生 Excel（盤點明細、盤盈、總覽），可交生管對帳或匯回 MES。</div>
       <button class="btn w" id="exp">匯出（.xlsx）</button>
     </div>
     <div class="card">
-      <h3>生管專用：載入新的 MES 庫存</h3>
-      <div class="mute">會開始新的一次盤點：目前的庫存與盤點紀錄會自動封存成另一個 Google 試算表，再換成新資料。</div>
+      <h3>生管專用：載入盤點庫存檔</h3>
+      <div class="mute">請選「CCL鋼捲盤點庫存」或「CCL油漆盤點庫存」檔（由 SAP 與 MES 比對後產出）。系統會自動判斷鋼捲或油漆；目前的資料會封存到雲端硬碟「CCL盤點封存」資料夾。</div>
       <label class="fl">管理碼<input id="aKey" type="password" autocomplete="off"></label>
-      <label class="opt"><input type="checkbox" id="onlyccl" checked> 只抓倉庫名稱含「CCL」</label>
-      <input type="file" id="fmes" accept=".xlsx,.xls,.csv">
+      <input type="file" id="fmes" accept=".xlsx,.xls">
       <div id="loadmsg" class="mute"></div>
     </div>
   </section>
@@ -120,186 +135,224 @@ input[type=file]{margin-top:8px;max-width:100%}
 <script>
 (function(){
 'use strict';
-var K={cfg:'ccl-cfg',cache:'ccl-cache',q:'ccl-queue',cl:'ccl-cl'};
+var K={cfg:'ccl-cfg',cache:'ccl-cache2',q:'ccl-queue2'};
 function ls(k,v){try{if(v===undefined){var s=localStorage.getItem(k);return s?JSON.parse(s):null}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 var CFG=ls(K.cfg)||{api:'',key:'',user:''};
-var C=ls(K.cache)||{name:'',loadedAt:'',items:[],st:{},extra:[]};
+function blank(){return{name:'',loadedAt:'',kind:'coil',tol:0,items:[],st:{},extra:[]}}
+var C=ls(K.cache)||blank();
 var Q=ls(K.q)||[];
-var IDX={},CIDX={},LOCS={},onlyOpen=false,openZ={},busy=false,lastOk='',lastErr='';
+var BY={},BC={},ID={},busy=false,lastOk='',lastErr='',VIEW={z:null,showBook:{}};
 var $=function(id){return document.getElementById(id)};
-function N(v){var n=Number(String(v==null?'':v).replace(/,/g,''));return isFinite(n)?n:0}
-function fmt(n){return Math.round(n).toLocaleString('en-US')}
+var BC_RE=/^ID\d+$/;
+function N(v){if(v===null||v===undefined||String(v).trim()==='')return null;var n=Number(String(v).replace(/,/g,''));return isFinite(n)?n:null}
+function fmt(n){return n==null?'—':(Math.round(n*100)/100).toLocaleString('en-US')}
 function U(s){return String(s==null?'':s).trim().toUpperCase()}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function now(){var d=new Date(),p=function(x){return('0'+x).slice(-2)};return d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
-function zoneOf(l){if(!l)return'未設儲位';var s=String(l);if(s.length>2&&s.charAt(2)==='-')return s.slice(0,5);return s.replace(/-/g,'').slice(0,4)}
-function zkey(z){if(z==='未設儲位')return'9';if(/^\d\d-\d\d$/.test(z))return'0'+z;if(/^[A-Z]\d-\d\d$/.test(z))return'1'+z;return'2'+z}
-// item: [z,loc,bc,coil,qty,nw]
-var CHECK_LOC=false; // 是否判定儲位錯放（改成 true 即恢復）
-var BC_RE=/^ID\d+$/;var LOC_RE=/^[0-9A-Z]{2}-\d{2}[A-Z]\d+$/;
-function reindex(){IDX={};CIDX={};LOCS={};C.items.forEach(function(it,i){IDX[U(it[2])]=i;if(it[3])CIDX[U(it[3])]=i;if(it[1])LOCS[U(it[1])]=1})}
-function LB(){return C.kind==='paint'?{u:'件',id:'料號',nm:'油漆',other:'其他編號'}:{u:'顆',id:'鋼捲編號',nm:'鋼捲',other:'鋼捲編號'}}
-function find(v){return IDX[v]!=null?IDX[v]:(C.kind==='paint'?undefined:CIDX[v])}
-function exFind(v){for(var j=0;j<C.extra.length;j++){if(U(C.extra[j][0])===v||U(C.extra[j][1])===v)return j}return -1}
+function uid(){return 'P'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase()}
+function P(){return C.kind==='paint'}
+function LB(){return P()?{u:'件',id:'料號',nm:'油漆'}:{u:'顆',id:'鋼捲編號',nm:'鋼捲'}}
+// item: [z,loc,bc,id,desc,sap,mes,wh,key]
+function book(it){return it[5]!=null?it[5]:it[6]}
+function reindex(){BY={};BC={};ID={};C.items.forEach(function(it,i){BY[it[8]]=i;if(it[2])BC[U(it[2])]=i;if(!P()&&it[3])ID[U(it[3])]=i})}
+function find(q){q=U(q);if(BC[q]!=null)return BC[q];if(!P()&&ID[q]!=null)return ID[q];return null}
 function saveAll(){ls(K.cache,C);ls(K.q,Q)}
+function resOf(it,w,pn){var f=[];var b=book(it);if(w!=null&&b!=null&&Math.abs(w-b)>(C.tol||0))f.push('重量不同');if(P()&&pn&&U(pn)!==U(it[3]))f.push('料號不同');return f.length?'已盤-'+f.join('、'):'已盤'}
 
 /* ---------- 網路 ---------- */
 function api(method,body){
   if(!CFG.api)return Promise.reject(new Error('尚未設定伺服器網址'));
-  var u=CFG.api+(method==='GET'?(CFG.api.indexOf('?')<0?'?':'&')+'action=state&key='+encodeURIComponent(CFG.key)+'&_='+Date.now():'');
+  var u=CFG.api+(method==='GET'?'?action=state&key='+encodeURIComponent(CFG.key)+'&_='+Date.now():'');
   var opt=method==='GET'?{method:'GET'}:{method:'POST',body:JSON.stringify(body)};
-  return fetch(u,opt).then(function(r){if(!r.ok)throw new Error('伺服器回應 '+r.status);return r.text()}).then(function(t){try{return JSON.parse(t)}catch(e){throw new Error('伺服器網址不正確，或 Apps Script 部署的存取權不是「所有人」')}}).then(function(j){if(!j.ok)throw new Error(j.err||'伺服器錯誤');return j});
+  return fetch(u,opt).then(function(r){if(!r.ok)throw new Error('伺服器回應 '+r.status);return r.text()}).then(function(t){var j;try{j=JSON.parse(t)}catch(e){throw new Error('伺服器網址不正確，或 Apps Script 部署的存取權不是「所有人」')}if(!j.ok)throw new Error(j.err||'伺服器錯誤');return j});
 }
-function takeState(j){
-  C={name:j.name||'',loadedAt:j.loadedAt||'',kind:j.kind||'coil',items:j.items||[],st:j.st||{},extra:j.extra||[]};
-  reindex();Q.forEach(applyLocal);saveAll();
-}
+function takeState(j){if(j.items&&j.items.length&&j.items[0].length<9)throw new Error('後端程式尚未更新為新版，請生管更新 Code.gs 並重新部署');C={name:j.name||'',loadedAt:j.loadedAt||'',kind:j.kind||'coil',tol:j.tol||0,items:j.items||[],st:j.st||{},extra:j.extra||[]};reindex();Q.forEach(applyLocal);saveAll()}
 function sync(){
   if(busy||!CFG.api||!CFG.key)return Promise.resolve();
-  busy=true;setSync();
-  var batch=Q.slice(0,50);
+  busy=true;setSync();var batch=Q.slice(0,40);
   var p=batch.length?api('POST',{action:'marks',key:CFG.key,user:CFG.user,list:batch}).then(function(j){Q.splice(0,batch.length);takeState(j)}):api('GET').then(takeState);
   return p.then(function(){lastOk=now();lastErr='';busy=false;render();if(Q.length)return sync()})
    .catch(function(e){lastErr=e.message||String(e);busy=false;setSync();if(/存取碼/.test(lastErr))show('bad','⚠ '+esc(lastErr)+'（到「設定」頁修改）')});
 }
 function setSync(){
   var el=$('sy');
-  if(!CFG.api){el.textContent='未設定';el.className='sy bad';}
-  else if(lastErr){el.textContent='離線'+(Q.length?' '+Q.length:'');el.className='sy bad';}
-  else if(busy||Q.length){el.textContent='同步中'+(Q.length?' '+Q.length:'');el.className='sy wait';}
-  else{el.textContent='已同步';el.className='sy ok';}
-  var si=$('syncInfo');if(si)si.innerHTML='待上傳：'+Q.length+' 筆<br>最後同步：'+(lastOk||'—')+(lastErr?'<br><span class="badt">錯誤：'+esc(lastErr)+'</span>':'')+'<br>資料：'+esc(C.name||'—')+'（載入 '+esc(C.loadedAt||'—')+'）';
+  if(!CFG.api){el.textContent='未設定';el.className='sy bad'}
+  else if(lastErr){el.textContent='離線'+(Q.length?' '+Q.length:'');el.className='sy bad'}
+  else if(busy||Q.length){el.textContent='同步中'+(Q.length?' '+Q.length:'');el.className='sy wait'}
+  else{el.textContent='已同步';el.className='sy ok'}
+  $('syncInfo').innerHTML='待上傳：'+Q.length+' 筆<br>最後同步：'+(lastOk||'—')+(lastErr?'<br><span class="badt">錯誤：'+esc(lastErr)+'</span>':'')+'<br>資料：'+esc(C.name||'—')+'（'+LB().nm+'，載入 '+esc(C.loadedAt||'—')+'）';
 }
 
 /* ---------- 本機套用 ---------- */
 function applyLocal(m){
-  var i=find(m.bc);
-  if(i==null){
-    var ex=exFind(m.bc),isBc=BC_RE.test(m.bc);
-    if(m.m==='u'){if(ex>=0)C.extra.splice(ex,1)}else if(ex<0)C.extra.push([isBc?m.bc:'',isBc?'':m.bc,m.loc,m.t,CFG.user]);
-  }else{
-    var b=U(C.items[i][2]);
-    if(m.m==='u')delete C.st[b];
-    else if(!(C.st[b]&&C.st[b][0]==='s'&&m.m==='s'))C.st[b]=[m.m,m.t,m.m==='k'?'':m.loc,CFG.user];
-  }
+  if(m.m==='x'){C.extra=C.extra.filter(function(x){return x[0]!==m.uid});return}
+  var i=m.k&&BY[m.k]!=null?BY[m.k]:find(m.q);
+  if(i!=null){var it=C.items[i];if(m.m==='u')delete C.st[it[8]];else C.st[it[8]]=[m.w,m.how,m.t,CFG.user,(P()&&m.pn&&U(m.pn)!==U(it[3]))?U(m.pn):'',resOf(it,m.w,m.pn)];return}
+  if(m.m==='s'&&!C.extra.some(function(x){return x[0]===m.uid})){var q=U(m.q),bc=BC_RE.test(q);C.extra.push([m.uid,bc?q:'',bc?'':(U(m.pn)||q),m.loc,m.w,m.t,CFG.user])}
 }
-function push(m){Q.push(m);applyLocal(m);saveAll();render();sync()}
+function push(m){m.t=m.t||now();Q.push(m);applyLocal(m);saveAll();render();sync()}
 
-/* ---------- 掃描 ---------- */
+/* ---------- 提示 ---------- */
 var actx=null;
 function beep(ok){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);o.frequency.value=ok?1400:300;g.gain.value=.15;o.start();o.stop(actx.currentTime+(ok?.08:.35))}catch(e){}if(!ok&&navigator.vibrate)navigator.vibrate(250)}
 function show(cls,txt){var r=$('res');r.className='res '+cls;r.innerHTML=txt}
-function doScan(raw){
-  var bc=U(raw);if(!bc)return;
-  if(find(bc)==null&&(LOCS[bc]||LOC_RE.test(bc))){if(!CHECK_LOC){show('loc','這是儲位條碼（目前不判定儲位），請掃'+LB().nm+'條碼');beep(false);return}$('cl').value=bc;ls(K.cl,bc);show('loc','📍 現在儲位：'+esc(bc)+'　接著掃這個儲位的鋼捲');beep(true);return}
-  var cl=CHECK_LOC?U($('cl').value):'';
-  if(!C.items.length){show('bad','尚無庫存資料（請確認「設定」已連線，或請生管載入 MES 檔）');beep(false);return}
-  var i=find(bc);
-  if(i==null){
-    var kind=BC_RE.test(bc)?'條碼':LB().other;
-    if(exFind(bc)>=0){show('plus','➕ 盤盈（已記錄過）'+kind+' '+esc(bc));beep(false);return}
-    push({bc:bc,m:'s',loc:cl,t:now()});show('plus','➕ 盤盈（帳上無）'+kind+' '+esc(bc));beep(false);return;
-  }
-  var it=C.items[i];bc=U(it[2]);var x=C.st[bc];
-  if(x&&x[0]==='s'){show('warn','重複掃描　'+esc(it[1])+'　'+esc(it[3])+(x[3]?'（'+esc(x[3])+'）':''));beep(false);return}
-  openZ[it[0]]=true;push({bc:bc,m:'s',loc:cl,t:now()});
-  if(cl&&cl!==U(it[1])){show('warn','⚠ 儲位錯　帳上 '+esc(it[1]||'未設')+' ／ 實際 '+esc(cl)+'<br>'+esc(it[3])+'　'+fmt(it[4])+' kg');beep(false)}
-  else{show('ok','✔ '+esc(it[1]||'未設儲位')+'　'+esc(it[3])+'　'+fmt(it[4])+' kg');beep(true)}
+
+/* ---------- 統計 ---------- */
+function stat(){
+  var S={tot:C.items.length,done:0,wd:0,pd:0,qa:0,qd:0,wf:0};
+  C.items.forEach(function(it){var b=book(it)||0;S.qa+=b;var x=C.st[it[8]];if(x){S.done++;S.qd+=b;S.wf+=(x[0]||0);if(/重量不同/.test(x[5]))S.wd++;if(/料號不同/.test(x[5]))S.pd++}});
+  S.left=S.tot-S.done;S.plus=C.extra.length;S.pw=C.extra.reduce(function(a,x){return a+(N(x[4])||0)},0);return S;
 }
+function groups(){var g={},o=[];C.items.forEach(function(it){if(!g[it[0]]){g[it[0]]=[];o.push(it[0])}g[it[0]].push(it)});return{g:g,o:o}}
+function locs(list){var g={},o=[];list.forEach(function(it){var l=it[1]||'（未設儲位）';if(!g[l]){g[l]=[];o.push(l)}g[l].push(it)});o.sort();return{g:g,o:o}}
 
 /* ---------- 畫面 ---------- */
-function locErr(it){if(!CHECK_LOC)return false;var x=C.st[U(it[2])];return!!(x&&x[0]==='s'&&x[2]&&U(x[2])!==U(it[1]))}
-function stat(){
-  var S={tot:C.items.length,s:0,k:0,qa:0,qd:0,le:0};
-  C.items.forEach(function(it){S.qa+=it[4];var x=C.st[U(it[2])];if(x){S.qd+=it[4];if(x[0]==='s')S.s++;else S.k++;if(locErr(it))S.le++}});
-  S.done=S.s+S.k;S.left=S.tot-S.done;S.plus=C.extra.length;return S;
-}
 function render(){
   var S=stat();
-  $('ttl').textContent=C.name?C.name:'CCL 盤點';$('q').placeholder='搜尋儲位／條碼／'+LB().id;if(!CHECK_LOC)$('bc').placeholder='掃描條碼'+(C.kind==='paint'?'':'／輸入鋼捲編號');
+  $('ttl').textContent=C.name||'CCL 盤點';
   $('pg').textContent=C.items.length?S.done+'/'+S.tot:'—';
   $('pb').style.width=(S.tot?S.done/S.tot*100:0)+'%';
-  setSync();renderCount();renderSum(S);renderEx();
+  $('fd').placeholder=P()?'掃描條碼（快速定位）':'掃描條碼／輸入鋼捲編號（快速定位）';
+  setSync();keepInputs(renderCount);renderSum(S);renderEx();
   document.documentElement.style.setProperty('--hh',$('hd').offsetHeight+'px');
 }
-function renderCount(){
-  if(!C.items.length){$('zones').innerHTML='<div class="card">尚無庫存資料。'+(CFG.api?'請生管到「設定」頁載入 MES 庫存檔。':'請先到「設定」頁輸入伺服器網址與存取碼。')+'</div>';return}
-  var q=U($('q').value),html='',groups={},order=[];
-  C.items.forEach(function(it){if(!groups[it[0]]){groups[it[0]]=[];order.push(it[0])}groups[it[0]].push(it)});
-  order.forEach(function(z){
-    var list=groups[z],done=0,qty=0;
-    list.forEach(function(it){qty+=it[4];if(C.st[U(it[2])])done++});
-    var shown=list.filter(function(it){if(onlyOpen&&C.st[U(it[2])])return false;if(q&&(U(it[1])+' '+U(it[2])+' '+U(it[3])).indexOf(q)<0)return false;return true});
-    if(!shown.length&&(q||onlyOpen))return;
-    var open=openZ[z]||!!q,left=list.length-done;
-    html+='<div class="zone"><div class="zh'+(left===0?' done':'')+'" data-z="'+esc(z)+'"><span class="n">'+(open?'▾ ':'▸ ')+esc(z)+'</span><span class="c">'+list.length+LB().u+'｜已'+done+'｜未<b>'+left+'</b>｜'+fmt(qty)+'kg</span></div>';
-    if(open)shown.forEach(function(it){
-      var bc=U(it[2]),x=C.st[bc],cls='',tg='';
-      if(x){var le=locErr(it);cls=le?'e':x[0];tg=le?'<span class="tag e">儲位錯</span>':(x[0]==='s'?'<span class="tag s">掃</span>':'<span class="tag k">勾</span>')}
-      var nw=(it[5]!=null&&it[5]!==it[4])?'<small style="color:var(--warn)">⚠淨重 '+fmt(it[5])+'</small>':'';
-      html+='<div class="row '+cls+'"><span class="l">'+esc(it[1]||'—')+'</span><span class="b">'+esc(it[3])+tg+'<small>'+esc(it[2])+'</small>'+nw+'</span><span class="q">'+fmt(it[4])+'</span><input type="checkbox" data-bc="'+esc(bc)+'"'+(x?' checked':'')+'></div>';
-    });
-    html+='</div>';
-  });
-  $('zones').innerHTML=html||'<div class="card">沒有符合的資料</div>';
+function keepInputs(fn){
+  var vals={},ae=document.activeElement,af=ae&&ae.getAttribute&&ae.getAttribute('data-f'),pos=null;
+  document.querySelectorAll('#cv [data-f]').forEach(function(el){if(el.value)vals[el.getAttribute('data-f')]=el.value});
+  try{if(af)pos=ae.selectionStart}catch(e){}
+  fn();
+  for(var k in vals){var el=document.querySelector('#cv [data-f="'+k+'"]');if(el&&!el.value)el.value=vals[k]}
+  if(af){var el2=document.querySelector('#cv [data-f="'+af+'"]');if(el2){el2.focus();try{if(pos!=null)el2.setSelectionRange(pos,pos)}catch(e){}}}
 }
-function checks(){
-  var cnt={},dup=0,mis=0,nol=0,qa=0,na=0;
-  C.items.forEach(function(it){var b=U(it[2]);cnt[b]=(cnt[b]||0)+1;if(it[5]!=null&&it[5]!==it[4])mis++;if(!it[1])nol++;qa+=it[4];na+=(it[5]==null?it[4]:it[5])});
-  for(var k in cnt)if(cnt[k]>1)dup+=cnt[k];
-  var P=C.kind==='paint';return[{n:LB().nm+LB().u+'數',v:C.items.length,ok:true},{n:'庫存數量合計 kg',v:fmt(qa),ok:true}].concat(P?[]:[{n:'淨重合計 kg',v:fmt(na),ok:qa===na},{n:'庫存數量≠淨重',v:mis+' 筆',ok:mis===0}]).concat([{n:'條碼重複',v:dup+' 筆',ok:dup===0},{n:'未設儲位',v:nol+' 筆',ok:nol===0}]);
+function renderCount(){
+  var cv=$('cv');
+  if(!C.items.length){cv.innerHTML='<div class="card">尚無庫存資料。'+(CFG.api?'請生管到「設定」頁載入盤點庫存檔。':'請先到「設定」頁輸入伺服器網址與存取碼。')+'</div>';return}
+  var G=groups(),h='';
+  if(!VIEW.z||!G.g[VIEW.z]){
+    h='<div class="grid">';
+    G.o.forEach(function(z){var l=G.g[z],d=l.filter(function(it){return C.st[it[8]]}).length;
+      h+='<button class="zc'+(d===l.length?' done':d?' part':'')+'" data-z="'+esc(z)+'"><b>'+esc(z)+'</b><span>'+d+'/'+l.length+' '+LB().u+'</span></button>'});
+    cv.innerHTML=h+'</div>';return;
+  }
+  var z=VIEW.z,L=locs(G.g[z]),sb=!!VIEW.showBook[z];
+  var d=G.g[z].filter(function(it){return C.st[it[8]]}).length;
+  h='<div class="zbar"><button class="btn g" data-back="1">← 全部區域</button><b>'+esc(z)+' 區</b><span>'+d+'/'+G.g[z].length+' '+LB().u+'</span>'+(P()?'':'<label class="tg"><input type="checkbox" data-sb="1"'+(sb?' checked':'')+'>帳面</label>')+'</div>';
+  L.o.forEach(function(loc){
+    var items=L.g[loc],dn=items.filter(function(it){return C.st[it[8]]}).length,lk=loc==='（未設儲位）'?'':loc;
+    var ex=C.extra.filter(function(x){return U(x[3])===U(lk)});
+    h+='<div class="lc"><div class="lh"><b>'+esc(loc)+'</b><span>應盤 '+items.length+'｜已盤 '+dn+(ex.length?'｜盤盈 '+ex.length:'')+'</span></div>';
+    if(P()){
+      items.forEach(function(it){var x=C.st[it[8]],k=esc(it[8]);
+        h+='<div class="pr'+(x?(/不同/.test(x[5])?' e':' s'):'')+'"><div class="pi"><input data-f="pn-'+k+'" value="'+esc(x&&x[4]?x[4]:it[3])+'" autocapitalize="characters"><small>'+esc(it[4])+(it[2]?' · '+esc(it[2]):' · 無條碼')+'</small></div>'+
+          '<input class="wt" data-f="w-'+k+'" inputmode="decimal" placeholder="重量" value="'+(x&&x[0]!=null?x[0]:'')+'">'+
+          '<button class="btn sm" data-ok="'+k+'">'+(x?'更新':'確定')+'</button>'+(x?'<button class="btn r sm" data-un="'+k+'">✕</button>':'')+'</div>'});
+    }else{
+      items.forEach(function(it){var x=C.st[it[8]];
+        if(x)h+='<div class="er s'+(/不同/.test(x[5])?' e':'')+'"><span>✔ '+esc(it[3])+'</span><span class="q">'+fmt(x[0])+' kg</span><button class="btn r sm" data-un="'+esc(it[8])+'">✕</button></div>';
+        else if(sb)h+='<div class="er bk"><span>○ '+esc(it[3])+'</span><span class="q mute">未盤</span></div>'});
+    }
+    ex.forEach(function(x){h+='<div class="er yl"><span>➕ '+esc(x[2]||x[1])+'</span><span class="q">'+fmt(N(x[4]))+' kg</span><button class="btn r sm" data-rx="'+esc(x[0])+'">✕</button></div>'});
+    var f=esc(lk||'_');
+    if(P())h+='<div class="add"><input data-f="an-'+f+'" placeholder="帳上沒有：料號" autocapitalize="characters"><input class="wt" data-f="aw-'+f+'" inputmode="decimal" placeholder="重量"><button class="btn g sm" data-add="'+esc(lk)+'">盤盈</button></div>';
+    else h+='<div class="add"><input data-f="c-'+f+'" data-loc="'+esc(lk)+'" placeholder="鋼捲編號／掃條碼" autocapitalize="characters" enterkeyhint="next"><input class="wt" data-f="cw-'+f+'" data-loc="'+esc(lk)+'" inputmode="decimal" placeholder="重量" enterkeyhint="done"><button class="btn sm" data-cadd="'+esc(lk)+'">確定</button></div>';
+    h+='</div>';
+  });
+  cv.innerHTML=h;
 }
 function renderSum(S){
   if(!C.items.length){$('t-sum').innerHTML='<div class="card">尚無資料</div>';return}
-  var v,vc;
-  if(S.left===0&&S.plus===0){v='✔ 帳實相符，無盈虧';vc='ok'}else if(S.left===0){v='⚠ 盤盈 '+S.plus+' '+LB().u+'，請複盤';vc='bad'}else{v='盤點中：未盤 '+S.left+' '+LB().u+(S.plus?'、盤盈 '+S.plus+' '+LB().u:'');vc='bad'}
-  var h='<div class="card"><div class="big '+vc+'">'+v+'</div><div class="mute" style="margin-top:6px">所有手機的資料即時合併。盤點結束時「未盤」即為盤虧。</div></div>';
-  h+='<div class="card"><h3>盤點結果</h3><table><tr><th>項目</th><th class="n">'+LB().u+'數</th><th class="n">數量kg</th></tr><tr><td>帳面應盤</td><td class="n">'+S.tot+'</td><td class="n">'+fmt(S.qa)+'</td></tr><tr><td>已盤（掃描）</td><td class="n">'+S.s+'</td><td></td></tr><tr><td>已盤（打勾）</td><td class="n">'+S.k+'</td><td></td></tr><tr><td>已盤合計</td><td class="n">'+S.done+'</td><td class="n">'+fmt(S.qd)+'</td></tr><tr class="rd"><td class="badt">未盤（盤虧）</td><td class="n badt">'+S.left+'</td><td class="n badt">'+fmt(S.qa-S.qd)+'</td></tr><tr class="yl"><td style="color:var(--plus)">盤盈（帳上無）</td><td class="n">'+S.plus+'</td><td class="n">—</td></tr>'+(CHECK_LOC?'<tr><td style="color:var(--warn)">儲位錯放</td><td class="n">'+S.le+'</td><td></td></tr>':'')+'</table></div>';
-  h+='<div class="card chk"><h3>資料核對（MES）</h3><table>'+checks().map(function(x){return'<tr><td>'+x.n+'</td><td class="n">'+x.v+'</td><td class="'+(x.ok?'okt':'badt')+'">'+(x.ok?'✔':'⚠')+'</td></tr>'}).join('')+'</table></div>';
+  var v,vc;if(S.left===0&&S.plus===0&&S.wd===0&&S.pd===0){v='✔ 帳實相符';vc='ok'}else{v=(S.left?'未盤 '+S.left+' '+LB().u+'　':'')+(S.wd?'重量不同 '+S.wd+'　':'')+(S.pd?'料號不同 '+S.pd+'　':'')+(S.plus?'盤盈 '+S.plus:'')||'盤點中';vc='bad'}
+  var h='<div class="card"><div class="big '+vc+'">'+v+'</div><div class="mute" style="margin-top:6px">所有手機的資料即時合併。盤點結束時「未盤」即為盤虧。重量容許差 '+fmt(C.tol)+' kg。</div></div>';
+  h+='<div class="card"><h3>'+LB().nm+'盤點結果</h3><table><tr><th>項目</th><th class="n">'+LB().u+'數</th><th class="n">重量kg</th></tr>'+
+   '<tr><td>帳面應盤</td><td class="n">'+S.tot+'</td><td class="n">'+fmt(S.qa)+'</td></tr>'+
+   '<tr><td>已盤（帳面重量）</td><td class="n">'+S.done+'</td><td class="n">'+fmt(S.qd)+'</td></tr>'+
+   '<tr><td>已盤（現場重量）</td><td class="n"></td><td class="n">'+fmt(S.wf)+'</td></tr>'+
+   '<tr class="or"><td>已盤 現場−帳面</td><td class="n">'+S.wd+' 筆不同</td><td class="n">'+fmt(S.wf-S.qd)+'</td></tr>'+
+   (P()?'<tr class="or"><td>料號不同</td><td class="n">'+S.pd+'</td><td></td></tr>':'')+
+   '<tr class="rd"><td>未盤（盤虧）</td><td class="n">'+S.left+'</td><td class="n">'+fmt(S.qa-S.qd)+'</td></tr>'+
+   '<tr class="yl"><td>盤盈（帳上無）</td><td class="n">'+S.plus+'</td><td class="n">'+fmt(S.pw)+'</td></tr></table></div>';
   $('t-sum').innerHTML=h;
 }
 function renderEx(){
   if(!C.items.length){$('t-ex').innerHTML='<div class="card">尚無資料</div>';return}
-  var h='<div class="card"><h3 style="color:var(--plus)">➕ 盤盈（帳上無）'+C.extra.length+'</h3>'+(C.extra.length?'<table><tr><th>條碼</th><th>'+LB().other+'</th><th>儲位</th><th></th></tr>'+C.extra.map(function(x){return'<tr class="yl"><td>'+esc(x[0])+'</td><td>'+esc(x[1])+'</td><td>'+esc(x[2])+'</td><td><button class="btn r" style="padding:3px 7px" data-rx="'+esc(U(x[0]||x[1]))+'">刪</button></td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
-  var un=C.items.filter(function(it){return!C.st[U(it[2])]});
-  h+='<div class="card"><h3 class="badt">✖ 未盤（盤虧）'+un.length+'</h3>'+(un.length?'<table><tr><th>儲位</th><th>'+LB().id+'</th><th>條碼</th><th class="n">數量</th></tr>'+un.map(function(it){return'<tr class="rd"><td>'+esc(it[1]||'未設')+'</td><td>'+esc(it[3])+'</td><td>'+esc(it[2])+'</td><td class="n">'+fmt(it[4])+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
-  var le=C.items.filter(locErr);
-  if(CHECK_LOC)h+='<div class="card"><h3 style="color:var(--warn)">⚠ 儲位錯放 '+le.length+'</h3>'+(le.length?'<table><tr><th>鋼捲</th><th>帳上</th><th>實際</th></tr>'+le.map(function(it){return'<tr><td>'+esc(it[3])+'</td><td>'+esc(it[1]||'未設')+'</td><td>'+esc(C.st[U(it[2])][2])+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
-  var mis=C.items.filter(function(it){return it[5]!=null&&it[5]!==it[4]});
-  if(C.kind!=='paint')h+='<div class="card"><h3 style="color:var(--warn)">⚠ 庫存數量≠淨重 '+mis.length+'</h3>'+(mis.length?'<table><tr><th>鋼捲</th><th class="n">數量</th><th class="n">淨重</th></tr>'+mis.map(function(it){return'<tr><td>'+esc(it[3])+'</td><td class="n">'+fmt(it[4])+'</td><td class="n">'+fmt(it[5])+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
-  var nol=C.items.filter(function(it){return!it[1]});
-  h+='<div class="card"><h3 style="color:var(--warn)">⚠ 未設儲位 '+nol.length+'</h3>'+(nol.length?'<table><tr><th>'+LB().id+'</th><th>條碼</th><th class="n">數量</th></tr>'+nol.map(function(it){return'<tr><td>'+esc(it[3])+'</td><td>'+esc(it[2])+'</td><td class="n">'+fmt(it[4])+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
+  var h='<div class="card"><h3 style="color:var(--plus)">➕ 盤盈（帳上無）'+C.extra.length+'</h3>'+(C.extra.length?'<table><tr><th>'+(P()?'料號':'鋼捲編號／條碼')+'</th><th>儲位</th><th class="n">重量</th><th>人員</th></tr>'+C.extra.map(function(x){return'<tr class="yl"><td>'+esc(x[2]||x[1])+'</td><td>'+esc(x[3])+'</td><td class="n">'+fmt(N(x[4]))+'</td><td class="mute">'+esc(x[6])+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
+  var wd=C.items.filter(function(it){var x=C.st[it[8]];return x&&/不同/.test(x[5])});
+  h+='<div class="card"><h3 style="color:var(--warn)">⚠ 重量或料號不同 '+wd.length+'</h3>'+(wd.length?'<table><tr><th>儲位</th><th>'+LB().id+'</th><th class="n">帳面</th><th class="n">現場</th><th class="n">差</th></tr>'+wd.map(function(it){var x=C.st[it[8]];return'<tr class="or"><td>'+esc(it[1])+'</td><td>'+esc(it[3])+(x[4]?'→'+esc(x[4]):'')+'</td><td class="n">'+fmt(book(it))+'</td><td class="n">'+fmt(x[0])+'</td><td class="n">'+fmt((x[0]||0)-(book(it)||0))+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
+  var un=C.items.filter(function(it){return!C.st[it[8]]});
+  h+='<div class="card"><h3 class="badt">✖ 未盤（盤虧）'+un.length+'</h3>'+(un.length?'<table><tr><th>儲位</th><th>'+LB().id+'</th><th class="n">帳面</th></tr>'+un.map(function(it){return'<tr class="rd"><td>'+esc(it[1]||'未設')+'</td><td>'+esc(it[3])+'</td><td class="n">'+fmt(book(it))+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
   $('t-ex').innerHTML=h;
 }
 
-/* ---------- MES 檔 ---------- */
-function parseMES(buf,onlyCCL){
-  var wb=XLSX.read(buf,{type:'array'}),ws=wb.Sheets[wb.SheetNames[0]];
-  var a=XLSX.utils.sheet_to_json(ws,{header:1,defval:null,raw:true});
-  var hi=-1;for(var i=0;i<Math.min(a.length,10);i++){if(a[i]&&a[i].indexOf('條碼')>=0){hi=i;break}}
-  if(hi<0)throw new Error('找不到「條碼」欄位，請確認是 MES 庫存匯出檔');
-  var h=a[hi].map(function(x){return String(x==null?'':x).trim()});
-  function cols(n){var r=[];h.forEach(function(x,i){if(x===n)r.push(i)});return r}
-  var CL={wh:cols('倉庫名稱'),loc:cols('儲位代碼'),bc:cols('條碼'),qty:cols('庫存數量'),coil:cols('鋼捲編號'),nw:cols('淨重')};
-  var kind=(!CL.coil.length&&!CL.nw.length)?'paint':'coil';if(kind==='paint')CL.coil=cols('料號');
-  ['loc','bc','qty'].forEach(function(k){if(!CL[k].length)throw new Error('找不到欄位：'+{loc:'儲位代碼',bc:'條碼',qty:'庫存數量'}[k])});
-  function first(r,ix){for(var j=0;j<ix.length;j++){var v=r[ix[j]];if(v!=null&&String(v).trim()!=='')return v}return null}
-  var out=[],skip=0;
-  for(var r=hi+1;r<a.length;r++){var row=a[r];if(!row)continue;var bc=first(row,CL.bc);if(bc==null)continue;
-    var wh=String(first(row,CL.wh)||'');if(onlyCCL&&wh.indexOf('CCL')<0){skip++;continue}
-    var loc=String(first(row,CL.loc)||'').trim(),nw=first(row,CL.nw);
-    out.push([zoneOf(loc),loc,U(bc),String(first(row,CL.coil)||''),N(first(row,CL.qty)),nw==null?null:N(nw),wh])}
-  out.sort(function(x,y){var a1=zkey(x[0]),b1=zkey(y[0]);if(a1!==b1)return a1<b1?-1:1;if(x[1]!==y[1])return x[1]<y[1]?-1:1;return x[2]<y[2]?-1:1});
-  return{items:out,skip:skip,kind:kind};
+/* ---------- 盤點動作 ---------- */
+function coilAdd(loc){
+  var f=loc||'_',ci=document.querySelector('[data-f="c-'+f+'"]'),wi=document.querySelector('[data-f="cw-'+f+'"]');
+  var q=U(ci.value),w=N(wi.value);
+  if(!q){ci.focus();return}
+  if(w==null||w<=0){show('bad','請輸入重量');beep(false);wi.focus();return}
+  var i=find(q);
+  function clr(){ci.value='';wi.value=''}
+  if(i!=null){
+    var it=C.items[i],x=C.st[it[8]];
+    if(x&&!confirm(it[3]+' 已盤過（'+fmt(x[0])+' kg，'+x[3]+'）。要改成 '+fmt(w)+' kg 嗎？'))return;
+    clr();push({k:it[8],q:q,m:'s',loc:loc,w:w,how:BC_RE.test(q)?'掃描':'輸入'});
+    var r=resOf(it,w),note=U(it[1])!==U(loc)?'<br><span class="mute">帳面儲位：'+esc(it[1]||'未設')+'</span>':'';
+    if(/重量不同/.test(r)){show('warn','⚠ '+esc(it[3])+'　'+fmt(w)+' kg，與帳面 '+fmt(book(it))+' kg 不同，請再確認'+note);beep(false)}
+    else{show('ok','✔ '+esc(it[3])+'　'+fmt(w)+' kg'+note);beep(true)}
+  }else{
+    if(!confirm('帳上查無「'+q+'」，要登錄為盤盈嗎？')){ci.focus();return}
+    clr();push({q:q,m:'s',loc:loc,w:w,uid:uid(),how:BC_RE.test(q)?'掃描':'輸入'});show('plus','➕ 盤盈　'+esc(q)+'　'+fmt(w)+' kg');beep(false);
+  }
+  var c2=document.querySelector('[data-f="c-'+f+'"]');if(c2)c2.focus();
+}
+function paintOk(k){
+  var i=BY[k],it=C.items[i],pi=document.querySelector('[data-f="pn-'+k+'"]'),wi=document.querySelector('[data-f="w-'+k+'"]');
+  var w=N(wi.value),pn=U(pi.value);
+  if(w==null||w<0){show('bad','請輸入重量');beep(false);wi.focus();return}
+  push({k:k,q:it[2],m:'s',loc:it[1],w:w,pn:pn,how:'清單'});
+  var r=resOf(it,w,pn);
+  if(/不同/.test(r)){show('warn','⚠ '+esc(pn)+'　'+fmt(w)+' kg（'+r.replace('已盤-','')+'，帳面 '+esc(it[3])+' '+fmt(book(it))+' kg）');beep(false)}
+  else{show('ok','✔ '+esc(pn)+'　'+fmt(w)+' kg');beep(true)}
+}
+function paintAdd(loc){
+  var f=loc||'_',ni=document.querySelector('[data-f="an-'+f+'"]'),wi=document.querySelector('[data-f="aw-'+f+'"]');
+  var pn=U(ni.value),w=N(wi.value);
+  if(!pn){ni.focus();return}if(w==null||w<0){wi.focus();return}
+  ni.value='';wi.value='';push({q:pn,pn:pn,m:'s',loc:loc,w:w,uid:uid(),how:'輸入'});show('plus','➕ 盤盈　'+esc(pn)+'　'+fmt(w)+' kg');
+}
+function locate(raw){
+  var q=U(raw);if(!q)return;
+  if(!C.items.length){show('bad','尚無庫存資料');beep(false);return}
+  var i=find(q);
+  if(i==null){show('bad','帳上查無「'+esc(q)+'」。請到實際儲位登錄為盤盈。');beep(false);return}
+  var it=C.items[i];VIEW.z=it[0];tab('count');render();
+  var k=it[8],x=C.st[k];
+  if(P()){var el=document.querySelector('[data-f="w-'+k+'"]');if(el){el.scrollIntoView({block:'center'});el.focus()}}
+  else{var f=it[1]||'_',ci=document.querySelector('[data-f="c-'+f+'"]');if(ci){ci.value=it[3];ci.scrollIntoView({block:'center'});var wi=document.querySelector('[data-f="cw-'+f+'"]');if(wi)wi.focus()}}
+  show(x?'warn':'loc',(x?'已盤過　':'📍 ')+esc(it[1]||'未設儲位')+'　'+esc(it[3])+(x?'　'+fmt(x[0])+' kg':'　請輸入重量'));
 }
 
-/* ---------- 匯出 ---------- */
+/* ---------- 庫存檔 ---------- */
+function parseFile(buf){
+  var wb=XLSX.read(buf,{type:'array'}),ws=wb.Sheets[wb.SheetNames[0]];
+  var a=XLSX.utils.sheet_to_json(ws,{header:1,defval:null,raw:true});
+  var h=(a[0]||[]).map(function(x){return String(x==null?'':x).trim()});
+  var kind=h.indexOf('料號說明')>=0?'paint':'coil';
+  var need=kind==='paint'?['區碼','儲位','條碼','料號','料號說明','SAP庫存數量','MES重量','倉庫代碼']:['區碼','儲位','條碼','鋼捲編號','SAP庫存數量','MES淨重','倉庫代碼'];
+  var miss=need.filter(function(n){return h.indexOf(n)<0});
+  if(miss.length)throw new Error('這不是整理好的盤點庫存檔（缺少欄位：'+miss.join('、')+'）');
+  var ix=need.map(function(n){return h.indexOf(n)}),out=[];
+  for(var r=1;r<a.length;r++){var row=a[r];if(!row)continue;var v=ix.map(function(i){return row[i]});
+    if(v[2]==null&&v[3]==null)continue;
+    out.push(v.map(function(x,j){var nm=need[j];if(/SAP|MES/.test(nm))return N(x);return x==null?'':String(x).trim()}))}
+  return{kind:kind,items:out};
+}
 function exportX(){
   if(!C.items.length){alert('尚無資料');return}
-  var S=stat(),det=[['區碼','儲位','條碼',LB().id,'庫存數量kg','結果','方式','盤點時間','實際儲位','盤點人員']];
-  C.items.forEach(function(it){var x=C.st[U(it[2])];det.push([it[0],it[1],it[2],it[3],it[4],x?(locErr(it)?'已盤-儲位錯':'已盤'):'未盤(盤虧)',x?(x[0]==='s'?'掃描':'打勾'):'',x?x[1]:'',x?x[2]:'',x?x[3]:''])});
-  var plus=[['條碼',LB().other,'實際儲位','掃描時間','盤點人員']].concat(C.extra);
-  var sum=[['項目',LB().u+'數','數量kg'],['帳面應盤',S.tot,S.qa],['已盤',S.done,S.qd],['未盤(盤虧)',S.left,S.qa-S.qd],['盤盈',S.plus,''],['儲位錯放',S.le,''],[],['盤點名稱',C.name,''],['匯出時間',now(),'']];
+  var S=stat(),pt=P(),head=pt?['區碼','儲位','條碼','料號','料號說明','SAP庫存數量','MES重量','現場重量','倉庫代碼','結果','方式','盤點時間','盤點人員','現場料號']:['區碼','儲位','條碼','鋼捲編號','SAP庫存數量','MES淨重','現場重量','倉庫代碼','結果','方式','盤點時間','盤點人員'];
+  var det=[head];
+  C.items.forEach(function(it){var x=C.st[it[8]]||[];var r=pt?[it[0],it[1],it[2],it[3],it[4],it[5],it[6],x[0],it[7],x[5]||'未盤',x[1],x[2],x[3],x[4]]:[it[0],it[1],it[2],it[3],it[5],it[6],x[0],it[7],x[5]||'未盤',x[1],x[2],x[3]];det.push(r)});
+  var plus=[['登錄編號','條碼',pt?'料號':'鋼捲編號','盤點儲位','現場重量','盤點時間','盤點人員']].concat(C.extra);
+  var sum=[['項目',LB().u+'數','重量kg'],['帳面應盤',S.tot,S.qa],['已盤（帳面）',S.done,S.qd],['已盤（現場）','',S.wf],['重量不同',S.wd,''],['未盤（盤虧）',S.left,S.qa-S.qd],['盤盈',S.plus,S.pw],[],['盤點名稱',C.name,''],['匯出時間',now(),'']];
   var wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(det),'盤點明細');
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(plus),'盤盈');
@@ -309,43 +362,53 @@ function exportX(){
 }
 
 /* ---------- 事件 ---------- */
-$('bc').addEventListener('keydown',function(e){if(e.key==='Enter'||e.keyCode===13){e.preventDefault();doScan(this.value);this.value='';this.focus()}});
-$('cl').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();$('bc').focus()}});
-$('cl').addEventListener('change',function(){ls(K.cl,this.value)});
-$('zones').addEventListener('click',function(e){var zh=e.target.closest('.zh');if(zh){var z=zh.getAttribute('data-z');openZ[z]=!openZ[z];renderCount()}});
-$('zones').addEventListener('change',function(e){
-  var t=e.target;if(t.type!=='checkbox')return;var bc=t.getAttribute('data-bc'),it=C.items[IDX[bc]];
-  if(t.checked){push({bc:bc,m:'k',loc:'',t:now()});show('ok','✔ 打勾　'+esc(it[1])+'　'+esc(it[3]))}
-  else{if(C.st[bc]&&C.st[bc][0]==='s'&&!confirm('這'+LB().u+'是掃描盤到的，確定取消？')){t.checked=true;return}push({bc:bc,m:'u',loc:'',t:now()});show('','已取消　'+esc(it[3]))}
+$('fd').addEventListener('keydown',function(e){if(e.key==='Enter'||e.keyCode===13){e.preventDefault();locate(this.value);this.value=''}});
+$('cv').addEventListener('click',function(e){
+  var t=e.target.closest('button,[data-z]');if(!t)return;
+  if(t.getAttribute('data-z')){VIEW.z=t.getAttribute('data-z');render();window.scrollTo(0,0);return}
+  if(t.getAttribute('data-back')){VIEW.z=null;render();return}
+  var a;
+  if((a=t.getAttribute('data-ok'))!=null)return paintOk(a);
+  if((a=t.getAttribute('data-un'))!=null){var it=C.items[BY[a]];if(confirm('取消「'+it[3]+'」的盤點紀錄？'))push({k:a,q:it[2],m:'u',loc:it[1]});return}
+  if((a=t.getAttribute('data-rx'))!=null){if(confirm('刪除這筆盤盈？'))push({m:'x',uid:a});return}
+  if((a=t.getAttribute('data-add'))!=null)return paintAdd(a);
+  if((a=t.getAttribute('data-cadd'))!=null)return coilAdd(a);
 });
-$('t-ex').addEventListener('click',function(e){var b=e.target.getAttribute('data-rx');if(b&&confirm('刪除這筆盤盈？'))push({bc:b,m:'u',loc:'',t:now()})});
-$('q').addEventListener('input',renderCount);
-$('fx').addEventListener('click',function(){onlyOpen=!onlyOpen;this.textContent=onlyOpen?'顯示全部':'只看未盤';renderCount()});
+$('cv').addEventListener('change',function(e){if(e.target.getAttribute('data-sb')){VIEW.showBook[VIEW.z]=e.target.checked;render()}});
+$('cv').addEventListener('keydown',function(e){
+  if(e.key!=='Enter'&&e.keyCode!==13)return;var t=e.target,f=t.getAttribute('data-f')||'';e.preventDefault();
+  if(f.indexOf('c-')===0){var w=document.querySelector('[data-f="cw-'+f.slice(2)+'"]');if(w)w.focus();return}
+  if(f.indexOf('cw-')===0)return coilAdd(t.getAttribute('data-loc'));
+  if(f.indexOf('w-')===0)return paintOk(f.slice(2));
+  if(f.indexOf('pn-')===0){var w2=document.querySelector('[data-f="w-'+f.slice(3)+'"]');if(w2)w2.focus();return}
+  if(f.indexOf('an-')===0){var w3=document.querySelector('[data-f="aw-'+f.slice(3)+'"]');if(w3)w3.focus();return}
+  if(f.indexOf('aw-')===0){var lk=f.slice(3);return paintAdd(lk==='_'?'':lk)}
+});
 function tab(t){document.querySelectorAll('nav button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-t')===t)});['count','sum','ex','set'].forEach(function(n){$('t-'+n).classList.toggle('hide',n!==t)})}
 document.querySelectorAll('nav button').forEach(function(b){b.addEventListener('click',function(){tab(b.getAttribute('data-t'))})});
 function fillCfg(){$('sApi').value=CFG.api||'';$('sKey').value=CFG.key||'';$('sUser').value=CFG.user||''}
 $('sSave').addEventListener('click',function(){
   var api=$('sApi').value.trim(),key=$('sKey').value.trim(),user=$('sUser').value.trim();
-  if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(api)){$('sMsg').innerHTML='<b class="badt">⚠ 伺服器網址要填 Apps Script「部署」產生的網址：開頭 https://script.google.com/macros/s/、結尾 /exec（不是這個網頁的網址）</b>';return}
+  if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(api)){$('sMsg').innerHTML='<b class="badt">⚠ 伺服器網址要填 Apps Script「部署」產生的網址：開頭 https://script.google.com/macros/s/、結尾 /exec</b>';return}
   var changed=api!==CFG.api;CFG={api:api,key:key,user:user};ls(K.cfg,CFG);
-  if(changed){C={name:'',loadedAt:'',items:[],st:{},extra:[]};reindex()}
+  if(changed){C=blank();reindex()}
   lastErr='';$('sMsg').textContent='連線中…';
-  sync().then(function(){$('sMsg').innerHTML=lastErr?'<b class="badt">⚠ '+esc(lastErr)+'</b>':'<b class="okt">✔ 連線成功，共 '+C.items.length+' '+LB().u+'</b>';if(!lastErr&&C.items.length){tab('count');$('bc').focus()}});
+  sync().then(function(){$('sMsg').innerHTML=lastErr?'<b class="badt">⚠ '+esc(lastErr)+'</b>':'<b class="okt">✔ 連線成功，共 '+C.items.length+' '+LB().u+LB().nm+'</b>';if(!lastErr&&C.items.length)tab('count')});
 });
 $('sNow').addEventListener('click',function(){sync()});
 $('exp').addEventListener('click',exportX);
 $('fmes').addEventListener('change',function(){
   var f=this.files[0],inp=this;if(!f)return;
-  if(!CFG.api){$('loadmsg').innerHTML='<b class="badt">⚠ 這台電腦還沒連線：請先在本頁最上方「連線設定」填入伺服器網址與存取碼，按「儲存並連線」，再選檔案</b>';inp.value='';return}
+  if(!CFG.api){$('loadmsg').innerHTML='<b class="badt">⚠ 這台電腦還沒連線：請先在本頁最上方「連線設定」填入伺服器網址與存取碼，按「儲存並連線」</b>';inp.value='';return}
   var ak=$('aKey').value.trim();if(!ak){$('loadmsg').innerHTML='<b class="badt">⚠ 請先輸入管理碼</b>';inp.value='';return}
   if(Q.length){$('loadmsg').innerHTML='<b class="badt">⚠ 還有 '+Q.length+' 筆未上傳，請先同步</b>';inp.value='';return}
   $('loadmsg').textContent='讀取中…';
   var rd=new FileReader();rd.onload=function(){
-    try{var r=parseMES(new Uint8Array(rd.result),$('onlyccl').checked)}catch(err){$('loadmsg').innerHTML='<b class="badt">⚠ '+esc(err.message)+'</b>';return}
-    var u=r.kind==='paint'?'件':'顆';if(!confirm('偵測為「'+(r.kind==='paint'?'油漆':'鋼捲')+'」庫存。\n將載入 '+r.items.length+' '+u+(r.skip?'（排除非 CCL '+r.skip+' '+u+'）':'')+'，並開始新的一次盤點。\n目前的盤點紀錄會封存。確定？'))return;
+    try{var r=parseFile(new Uint8Array(rd.result))}catch(err){$('loadmsg').innerHTML='<b class="badt">⚠ '+esc(err.message)+'</b>';return}
+    var nm=r.kind==='paint'?'油漆':'鋼捲',u=r.kind==='paint'?'件':'顆';
+    if(!confirm('偵測為「'+nm+'」盤點庫存，共 '+r.items.length+' '+u+'。\n載入後開始新的一次盤點，目前的資料會封存。確定？'))return;
     $('loadmsg').textContent='上傳中…（約 10～30 秒）';
-    var name=f.name.replace(/\.[^.]+$/,'');
-    api('POST',{action:'load',key:ak,name:name,kind:r.kind,items:r.items}).then(function(j){takeState(j);openZ={};render();$('loadmsg').innerHTML='<b class="okt">✔ 已載入 '+C.items.length+' '+LB().u+'（'+LB().nm+'），所有手機下次同步就會更新</b>'})
+    api('POST',{action:'load',key:ak,name:f.name.replace(/\.[^.]+$/,''),kind:r.kind,items:r.items}).then(function(j){takeState(j);VIEW.z=null;render();$('loadmsg').innerHTML='<b class="okt">✔ 已載入 '+C.items.length+' '+u+'（'+nm+'），所有手機下次同步就會更新</b>'})
       .catch(function(e){$('loadmsg').innerHTML='<b class="badt">⚠ '+esc(e.message)+'</b>'});
   };rd.readAsArrayBuffer(f);inp.value='';
 });
@@ -356,10 +419,10 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)sync
 /* ---------- 啟動 ---------- */
 (function(){var h=location.hash.slice(1);if(!h)return;var p={};h.split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)p[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))});
   if(p.api){CFG.api=p.api;if(p.key)CFG.key=p.key;ls(K.cfg,CFG)}history.replaceState(null,'',location.pathname+location.search)})();
-reindex();var c0=ls(K.cl);if(c0)$('cl').value=c0;if(!CHECK_LOC){$('cl').style.display='none';$('cl').value='';$('bc').placeholder='掃描條碼／輸入鋼捲編號'}fillCfg();render();
-if(!CFG.api||!CFG.key)tab('set');else{sync();$('bc').focus()}
+reindex();fillCfg();render();
+if(!CFG.api||!CFG.key)tab('set');else sync();
 if(!CFG.user&&CFG.api)setTimeout(function(){var u=prompt('請輸入盤點人員姓名');if(u){CFG.user=u.trim();ls(K.cfg,CFG);fillCfg()}},300);
-setInterval(sync,15000);
+setInterval(function(){var ae=document.activeElement;if(ae&&ae.closest&&ae.closest('#cv')&&ae.value)return;sync()},15000);
 })();
 </script>
 </body>
