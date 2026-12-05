@@ -162,7 +162,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 function now(){var d=new Date(),p=function(x){return('0'+x).slice(-2)};return d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
 function uid(){return 'P'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase()}
 function P(){return C.kind==='paint'}
-function LB(){return P()?{u:'件',id:'料號',nm:'油漆'}:{u:'顆',id:'鋼捲編號',nm:'鋼捲'}}
+function LB(){return P()?{u:'桶',id:'料號',nm:'油漆'}:{u:'顆',id:'鋼捲編號',nm:'鋼捲'}}
 // item: [z,loc,bc,id,desc,sap,mes,wh,key]
 function book(it){return it[5]!=null?it[5]:it[6]}
 function isOut(it){return /期中出庫/.test(it[9]||'')&&!C.st[it[8]]}
@@ -451,7 +451,7 @@ $('fmes').addEventListener('change',function(){
   $('loadmsg').textContent='讀取中…';
   var rd=new FileReader();rd.onload=function(){
     try{var r=parseFile(new Uint8Array(rd.result))}catch(err){$('loadmsg').innerHTML='<b class="badt">⚠ '+esc(err.message)+'</b>';return}
-    var nm=r.kind==='paint'?'油漆':'鋼捲',u=r.kind==='paint'?'件':'顆';
+    var nm=r.kind==='paint'?'油漆':'鋼捲',u=r.kind==='paint'?'桶':'顆';
     if(!confirm('偵測為「'+nm+'」盤點庫存，共 '+r.items.length+' '+u+'。\n載入後開始新的一次盤點，目前的資料會封存。確定？'))return;
     $('loadmsg').textContent='上傳中…（約 10～30 秒）';
     api('POST',{action:'load',key:ak,name:f.name.replace(/\.[^.]+$/,''),kind:r.kind,items:r.items}).then(function(j){takeState(j);VIEW.z=null;render();$('loadmsg').innerHTML='<b class="okt">✔ 已載入 '+C.items.length+' '+u+'（'+nm+'），所有手機下次同步就會更新</b>'})
