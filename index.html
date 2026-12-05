@@ -471,7 +471,7 @@ $('fupd').addEventListener('change',function(){
     if(!confirm('期中更新：用「'+f.name+'」（'+r.items.length+' '+LB().u+'）比對目前盤點資料。\n已盤的資料會保留，只套用進貨、出庫、儲位與數量異動。確定？'))return;
     M.textContent='比對更新中…（約 10～30 秒）';
     api('POST',{action:'update',key:ak,kind:r.kind,items:r.items}).then(function(j){var sm=j.summary||{};takeState(j);render();
-      M.innerHTML='<b class="okt">✔ 期中更新完成</b>：期中進貨 '+(sm.add||0)+'、期中出庫 '+(sm.out||0)+'、盤後出庫 '+(sm.outDone||0)+'、儲位異動 '+(sm.move||0)+'、數量異動 '+(sm.qty||0)+(sm.back?'、恢復在庫 '+sm.back:'')+'。明細在「異常」頁與雲端「期中異動」工作表。'})
+      M.innerHTML='<b class="okt">✔ 期中更新完成</b>：期中進貨 '+(sm.add||0)+'、期中出庫 '+(sm.out||0)+'、盤後出庫 '+(sm.outDone||0)+'、儲位異動 '+(sm.move||0)+'、數量異動 '+(sm.qty||0)+(sm.back?'、恢復在庫 '+sm.back:'')+(sm.fromPlus?'、盤盈轉已盤 '+sm.fromPlus:'')+'。明細在「異常」頁與雲端「期中異動」工作表。'})
       .catch(function(e){M.innerHTML='<b class="badt">⚠ '+esc(e.message)+'</b>'});
   };rd.readAsArrayBuffer(f);inp.value='';
 });
