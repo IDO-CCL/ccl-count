@@ -84,6 +84,7 @@ tr.yl td{background:#fff3a0}tr.rd td{background:#f8d0d0}tr.or td{background:#ffe
 .add{display:flex;gap:5px;padding:7px 8px;border-top:1px dashed var(--line);background:#fafbfc}
 .add input:not(.wt){flex:1;min-width:0;padding:7px 6px;border:1px solid var(--line);border-radius:5px;font-size:16px}
 .btn.sm{padding:6px 9px;font-size:13px}
+.cks{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin-top:2px}.cks label{display:flex;align-items:center;gap:4px}.cks input{width:20px;height:20px}.cks .dis{color:#aaa}.wt:disabled{background:#eef1f4}
 .bt{display:inline-block;margin-left:4px;font-size:10px;padding:0 4px;border-radius:3px;background:#dbe7f7;color:#0b4a8a;font-weight:700;vertical-align:middle}tr.gy td{background:#eee;color:#777}
 .chips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}.chip{border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 7px;font-size:13px;font-weight:700;color:var(--ink)}.chip small{display:block;font-size:10px;font-weight:400;color:var(--mute)}.chip.part{background:#fff8e1;border-color:#f0c36d}.chip.done{background:var(--okbg);border-color:#8fd0a8}
 .add{flex-wrap:wrap}.add input.nt,.pi input.nt{flex:1 1 100%;width:100%;padding:6px;border:1px solid var(--line);border-radius:5px;font-size:14px;margin-top:4px;font-weight:400}
@@ -171,7 +172,7 @@ function exFind(v){v=U(v);for(var j=0;j<C.extra.length;j++){if(U(C.extra[j][1])=
 function find(q){q=U(q);if(BC[q]!=null)return BC[q];if(!P()&&ID[q]!=null)return ID[q];return null}
 function saveAll(){ls(K.cache,C);ls(K.q,Q)}
 function FIX(){return P()?'料號不同':'鋼捲編號不同'}
-function resOf(it,w,pn){var f=[];var b=book(it);if(w!=null&&b!=null&&Math.abs(w-b)>(C.tol||0))f.push('重量不同');if(pn&&U(pn)!==U(it[3]))f.push(FIX());return f.length?'已盤-'+f.join('、'):'已盤'}
+function resOf(it,w,pn,nw,seal){var f=[];var b=book(it);if(nw&&!seal)f.push('重量未確認');else if(!nw&&w!=null&&b!=null&&Math.abs(w-b)>(C.tol||0))f.push('重量不同');if(pn&&U(pn)!==U(it[3]))f.push(FIX());return f.length?'已盤-'+f.join('、'):'已盤'}
 
 /* ---------- 網路 ---------- */
 function api(method,body){
@@ -201,7 +202,7 @@ function setSync(){
 function applyLocal(m){
   if(m.m==='x'){C.extra=C.extra.filter(function(x){return x[0]!==m.uid});return}
   var i=m.k&&BY[m.k]!=null?BY[m.k]:find(m.q);
-  if(i!=null){var it=C.items[i];if(m.m==='u')delete C.st[it[8]];else C.st[it[8]]=[m.w,m.how,m.t,CFG.user,(m.pn&&U(m.pn)!==U(it[3]))?U(m.pn):'',resOf(it,m.w,m.pn),m.note||''];return}
+  if(i!=null){var it=C.items[i];if(m.m==='u')delete C.st[it[8]];else C.st[it[8]]=[m.w,m.how,m.t,CFG.user,(m.pn&&U(m.pn)!==U(it[3]))?U(m.pn):'',resOf(it,m.w,m.pn,m.nw,m.seal),m.note||''];return}
   var ex0=C.extra.filter(function(x){return x[0]===m.uid})[0];if(m.m==='s'&&ex0){ex0[3]=m.loc;ex0[4]=m.w;ex0[5]=m.t;ex0[7]=m.note||'';return}
   if(m.m==='s'&&!ex0){var q=U(m.q),bc=BC_RE.test(q);C.extra.push([m.uid,bc?q:'',bc?'':(U(m.pn)||q),m.loc,m.w,m.t,CFG.user,m.note||''])}
 }
@@ -214,8 +215,8 @@ function show(cls,txt){var r=$('res');r.className='res '+cls;r.innerHTML=txt}
 
 /* ---------- 統計 ---------- */
 function stat(){
-  var S={tot:0,done:0,wd:0,pd:0,qa:0,qd:0,wf:0,out:0};
-  C.items.forEach(function(it){if(isOut(it)){S.out++;return}S.tot++;var b=book(it)||0;S.qa+=b;var x=C.st[it[8]];if(x){S.done++;S.qd+=b;S.wf+=(x[0]||0);if(/重量不同/.test(x[5]))S.wd++;if(/編號不同|料號不同/.test(x[5]))S.pd++}});
+  var S={tot:0,done:0,wd:0,wu:0,pd:0,qa:0,qd:0,wf:0,out:0};
+  C.items.forEach(function(it){if(isOut(it)){S.out++;return}S.tot++;var b=book(it)||0;S.qa+=b;var x=C.st[it[8]];if(x){S.done++;S.qd+=b;S.wf+=(x[0]||0);if(/重量不同/.test(x[5]))S.wd++;if(/未確認/.test(x[5]))S.wu++;if(/編號不同|料號不同/.test(x[5]))S.pd++}});
   S.left=S.tot-S.done;S.plus=C.extra.length;S.pw=C.extra.reduce(function(a,x){return a+(N(x[4])||0)},0);return S;
 }
 function groups(){var g={},o=[];C.items.forEach(function(it){if(isOut(it))return;if(!g[it[0]]){g[it[0]]=[];o.push(it[0])}g[it[0]].push(it)});return{g:g,o:o}}
@@ -233,10 +234,13 @@ function render(){
 }
 function keepInputs(fn){
   var vals={},ae=document.activeElement,af=ae&&ae.getAttribute&&ae.getAttribute('data-f'),pos=null;
-  document.querySelectorAll('#cv [data-f]').forEach(function(el){if(el.value)vals[el.getAttribute('data-f')]=el.value});
+  var cks={},att={};document.querySelectorAll('#cv [data-f]').forEach(function(el){var k=el.getAttribute('data-f');if(el.type==='checkbox'){if(el.checked)cks[k]=1}else if(el.value)vals[k]=el.value;if(el.getAttribute('data-k'))att[k]=[el.getAttribute('data-k'),el.getAttribute('data-how')]});
   try{if(af)pos=ae.selectionStart}catch(e){}
   fn();
   for(var k in vals){var el=document.querySelector('#cv [data-f="'+k+'"]');if(el&&!el.value)el.value=vals[k]}
+  for(var k3 in att){var e3=document.querySelector('#cv [data-f="'+k3+'"]');if(e3){e3.setAttribute('data-k',att[k3][0]);if(att[k3][1])e3.setAttribute('data-how',att[k3][1])}}
+  for(var k2 in cks){var c2=document.querySelector('#cv [data-f="'+k2+'"]');if(c2)c2.checked=true}
+  document.querySelectorAll('#cv [data-f^="nw-"]').forEach(function(el){nwUI(el.getAttribute('data-f').slice(3))});
   if(af){var el2=document.querySelector('#cv [data-f="'+af+'"]');if(el2){el2.focus();try{if(pos!=null)el2.setSelectionRange(pos,pos)}catch(e){}}}
 }
 function renderCount(){
@@ -264,20 +268,20 @@ function renderCount(){
           '<button class="btn sm" data-ok="'+k+'">'+(x?'更新':'確定')+'</button>'+'</div>'});
     }else{
       items.forEach(function(it){var x=C.st[it[8]];
-        if(x)h+='<div class="er s'+(/不同/.test(x[5])?' e':'')+'"><span>✔ '+esc(it[3])+(x[4]?' → <b>'+esc(x[4])+'</b>':'')+(x[6]?'<small class="mute">　'+esc(x[6])+'</small>':'')+tagOf(it)+'</span><span class="q">'+fmt(x[0])+' kg</span></div>';
+        if(x)h+='<div class="er s'+(/不同|未確認/.test(x[5])?' e':'')+'"><span>✔ '+esc(it[3])+(x[4]?' → <b>'+esc(x[4])+'</b>':'')+(x[6]?'<small class="mute">　'+esc(x[6])+'</small>':'')+tagOf(it)+(/未拆封/.test(x[1]||'')?'<span class="bt">未拆封</span>':'')+'</span><span class="q">'+(/未確認/.test(x[5])?'重量未確認':fmt(x[0])+' kg')+'</span></div>';
         else if(sb)h+='<div class="er bk"><span>○ '+esc(it[3])+tagOf(it)+'</span><span class="q mute">未盤</span></div>'});
     }
     ex.forEach(function(x){h+='<div class="er yl"><span>➕ '+esc(x[2]||x[1])+(x[7]?'<small class="mute">　'+esc(x[7])+'</small>':'')+'</span><span class="q">'+fmt(N(x[4]))+' kg</span></div>'});
     var f=esc(lk||'_');
     if(P())h+='<div class="add"><input data-f="an-'+f+'" placeholder="帳上沒有：料號" autocapitalize="characters"><input class="wt" data-f="aw-'+f+'" inputmode="decimal" placeholder="重量"><button class="btn g sm" data-add="'+esc(lk)+'">盤盈</button><input class="nt" data-f="anote-'+f+'" placeholder="備註（選填）"></div>';
-    else h+='<div class="add"><input data-f="c-'+f+'" data-loc="'+esc(lk)+'" placeholder="鋼捲編號／掃條碼" autocapitalize="characters" enterkeyhint="next"><input class="wt" data-f="cw-'+f+'" data-loc="'+esc(lk)+'" inputmode="decimal" placeholder="重量" enterkeyhint="done"><button class="btn sm" data-cadd="'+esc(lk)+'">確定</button><input class="nt" data-f="cn-'+f+'" placeholder="備註（選填）"></div>';
+    else h+='<div class="add"><input data-f="c-'+f+'" data-loc="'+esc(lk)+'" placeholder="鋼捲編號／掃條碼" autocapitalize="characters" enterkeyhint="next"><input class="wt" data-f="cw-'+f+'" data-loc="'+esc(lk)+'" inputmode="decimal" placeholder="重量" enterkeyhint="done"><button class="btn sm" data-cadd="'+esc(lk)+'">確定</button><div class="cks"><label><input type="checkbox" data-f="nw-'+f+'">看不到重量</label><label class="dis"><input type="checkbox" data-f="sl-'+f+'" disabled>確認未拆封（帶入IPS重量）</label></div><input class="nt" data-f="cn-'+f+'" placeholder="備註（選填）"></div>';
     h+='</div>';
   });
   cv.innerHTML=h;
 }
 function renderSum(S){
   if(!C.items.length){$('t-sum').innerHTML='<div class="card">尚無資料</div>';return}
-  var v,vc;if(S.left===0&&S.plus===0&&S.wd===0&&S.pd===0){v='✔ 帳實相符';vc='ok'}else{v=(S.left?'未盤 '+S.left+' '+LB().u+'　':'')+(S.wd?'重量不同 '+S.wd+'　':'')+(S.pd?FIX()+' '+S.pd+'　':'')+(S.plus?'盤盈 '+S.plus:'')||'盤點中';vc='bad'}
+  var v,vc;if(S.left===0&&S.plus===0&&S.wd===0&&S.wu===0&&S.pd===0){v='✔ 帳實相符';vc='ok'}else{v=(S.left?'未盤 '+S.left+' '+LB().u+'　':'')+(S.wd?'重量不同 '+S.wd+'　':'')+(S.wu?'重量未確認 '+S.wu+'　':'')+(S.pd?FIX()+' '+S.pd+'　':'')+(S.plus?'盤盈 '+S.plus:'')||'盤點中';vc='bad'}
   var h='<div class="card"><div class="big '+vc+'">'+v+'</div><div class="mute" style="margin-top:6px">所有手機的資料即時合併。盤點結束時「未盤」即為盤虧。重量容許差 '+fmt(C.tol)+' kg。</div></div>';
   h+='<div class="card"><h3>'+LB().nm+'盤點結果</h3><table><tr><th>項目</th><th class="n">'+LB().u+'數</th><th class="n">重量kg</th></tr>'+
    '<tr><td>帳面應盤</td><td class="n">'+S.tot+'</td><td class="n">'+fmt(S.qa)+'</td></tr>'+
@@ -285,15 +289,15 @@ function renderSum(S){
    '<tr><td>已盤（現場重量）</td><td class="n"></td><td class="n">'+fmt(S.wf)+'</td></tr>'+
    '<tr class="or"><td>已盤 現場−帳面</td><td class="n">'+S.wd+' 筆不同</td><td class="n">'+fmt(S.wf-S.qd)+'</td></tr>'+
    '<tr class="or"><td>'+FIX()+'</td><td class="n">'+S.pd+'</td><td></td></tr>'+
-   '<tr class="rd"><td>未盤（盤虧）</td><td class="n">'+S.left+'</td><td class="n">'+fmt(S.qa-S.qd)+'</td></tr>'+
+   (S.wu?'<tr class="or"><td>重量未確認</td><td class="n">'+S.wu+'</td><td></td></tr>':'')+'<tr class="rd"><td>未盤（盤虧）</td><td class="n">'+S.left+'</td><td class="n">'+fmt(S.qa-S.qd)+'</td></tr>'+
    '<tr class="yl"><td>盤盈（帳上無）</td><td class="n">'+S.plus+'</td><td class="n">'+fmt(S.pw)+'</td></tr>'+(S.out?'<tr class="gy"><td>期中出庫（不列應盤）</td><td class="n">'+S.out+'</td><td></td></tr>':'')+'</table></div>';
   $('t-sum').innerHTML=h;
 }
 function renderEx(){
   if(!C.items.length){$('t-ex').innerHTML='<div class="card">尚無資料</div>';return}
   var h='<div class="card"><h3 style="color:var(--plus)">➕ 盤盈（帳上無）'+C.extra.length+'</h3>'+(C.extra.length?'<table><tr><th>'+(P()?'料號':'鋼捲編號／條碼')+'</th><th>儲位</th><th class="n">重量</th><th>人員</th></tr>'+C.extra.map(function(x){return'<tr class="yl"><td>'+esc(x[2]||x[1])+(x[7]?'<br><small class="mute">'+esc(x[7])+'</small>':'')+'</td><td>'+esc(x[3])+'</td><td class="n">'+fmt(N(x[4]))+'</td><td class="mute">'+esc(x[6])+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
-  var wd=C.items.filter(function(it){var x=C.st[it[8]];return x&&/不同/.test(x[5])});
-  h+='<div class="card"><h3 style="color:var(--warn)">⚠ 重量或'+(P()?'料號':'鋼捲編號')+'不同 '+wd.length+'</h3>'+(wd.length?'<table><tr><th>儲位</th><th>'+LB().id+'</th><th class="n">帳面</th><th class="n">現場</th><th class="n">差</th></tr>'+wd.map(function(it){var x=C.st[it[8]];return'<tr class="or"><td>'+esc(it[1])+'</td><td>'+esc(it[3])+(x[4]?'→'+esc(x[4]):'')+(x[6]?'<br><small class="mute">'+esc(x[6])+'</small>':'')+'</td><td class="n">'+fmt(book(it))+'</td><td class="n">'+fmt(x[0])+'</td><td class="n">'+fmt((x[0]||0)-(book(it)||0))+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
+  var wd=C.items.filter(function(it){var x=C.st[it[8]];return x&&/不同|未確認/.test(x[5])});
+  h+='<div class="card"><h3 style="color:var(--warn)">⚠ 重量未確認／重量或'+(P()?'料號':'鋼捲編號')+'不同 '+wd.length+'</h3>'+(wd.length?'<table><tr><th>儲位</th><th>'+LB().id+'</th><th class="n">帳面</th><th class="n">現場</th><th class="n">差</th></tr>'+wd.map(function(it){var x=C.st[it[8]];return'<tr class="or"><td>'+esc(it[1])+'</td><td>'+esc(it[3])+(x[4]?'→'+esc(x[4]):'')+(x[6]?'<br><small class="mute">'+esc(x[6])+'</small>':'')+'</td><td class="n">'+fmt(book(it))+'</td><td class="n">'+fmt(x[0])+'</td><td class="n">'+fmt((x[0]||0)-(book(it)||0))+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
   var un=C.items.filter(function(it){return!C.st[it[8]]&&!isOut(it)});
   h+='<div class="card"><h3 class="badt">✖ 未盤（盤虧）'+un.length+'</h3>'+(un.length?'<table><tr><th>儲位</th><th>'+LB().id+'</th><th class="n">帳面</th></tr>'+un.map(function(it){return'<tr class="rd"><td>'+esc(it[1]||'未設')+'</td><td>'+esc(it[3])+'</td><td class="n">'+fmt(book(it))+'</td></tr>'}).join('')+'</table>':'<div class="mute">無</div>')+'</div>';
   var mv=C.items.filter(function(it){return it[9]});
@@ -310,18 +314,25 @@ function scanToCoil(ci){
   var x=C.st[it[8]];
   show(x?'warn':'loc',esc(q)+' → <b>'+esc(it[3])+'</b>'+(x?'　已盤過 '+fmt(x[0])+' kg':'　請輸入重量；編號不符可直接修改')+(it[1]?'<br><span class="mute">帳面儲位：'+esc(it[1])+'</span>':''));beep(!x);
 }
+function nwUI(f){var nw=document.querySelector('[data-f="nw-'+f+'"]'),sl=document.querySelector('[data-f="sl-'+f+'"]'),wi=document.querySelector('[data-f="cw-'+f+'"]');if(!nw||!sl)return;
+  sl.disabled=!nw.checked;if(!nw.checked)sl.checked=false;sl.parentNode.classList.toggle('dis',!nw.checked);
+  if(wi){wi.disabled=nw.checked;wi.placeholder=nw.checked?(sl.checked?'帶入IPS':'未確認'):'重量';if(nw.checked)wi.value=''}}
 function coilAdd(loc){
   var f=loc||'_',ci=document.querySelector('[data-f="c-'+f+'"]'),wi=document.querySelector('[data-f="cw-'+f+'"]');
   var ni=document.querySelector('[data-f="cn-'+f+'"]'),note=ni?ni.value.trim():'';
+  var nwc=document.querySelector('[data-f="nw-'+f+'"]'),slc=document.querySelector('[data-f="sl-'+f+'"]'),nw=!!(nwc&&nwc.checked),seal=nw&&!!(slc&&slc.checked);
   scanToCoil(ci);var how=ci.getAttribute('data-how')||'',lk=ci.getAttribute('data-k');var q=U(ci.value),w=N(wi.value);
   if(!q){ci.focus();return}
-  if(w==null||w<=0){show('bad','請輸入重量');beep(false);wi.focus();return}
+  if(!nw&&(w==null||w<=0)){show('bad','請輸入重量；看不到重量請勾「看不到重量」');beep(false);wi.focus();return}
   var i=lk&&BY[lk]!=null?BY[lk]:find(q),pn=(lk&&BY[lk]!=null&&U(q)!==U(C.items[BY[lk]][3]))?q:'';
-  function clr(){ci.value='';wi.value='';if(ni)ni.value='';ci.removeAttribute('data-how');ci.removeAttribute('data-k')}
+  function clr(){ci.value='';wi.value='';if(ni)ni.value='';ci.removeAttribute('data-how');ci.removeAttribute('data-k');if(nwc)nwc.checked=false;if(slc)slc.checked=false;nwUI(f)}
   if(i!=null){
     var it=C.items[i],x=C.st[it[8]];
-    if(x&&!confirm(it[3]+' 已盤過（'+fmt(x[0])+' kg，'+x[3]+'）。要改成 '+fmt(w)+' kg 嗎？'))return;
-    clr();push({k:it[8],q:q,m:'s',loc:loc,w:w,pn:pn,note:note,how:how||(BC_RE.test(q)?'掃描':'輸入')});
+    if(nw){if(seal){w=it[6]!=null?it[6]:book(it)}else{if(!confirm('沒有確認「未拆封」，重量無法認定為 IPS 重量，將記錄為「重量未確認」。確定？'))return;w=null}}
+    if(x&&!confirm(it[3]+' 已盤過（'+(x[0]!=null?fmt(x[0])+' kg':'重量未確認')+'，'+x[3]+'）。要更新嗎？'))return;
+    var hw=(how||(BC_RE.test(q)?'掃描':'輸入'))+(nw&&seal?'｜未拆封帶入IPS':'')+(nw&&!seal?'｜看不到重量':'');
+    clr();push({k:it[8],q:q,m:'s',loc:loc,w:w,pn:pn,note:note,nw:nw,seal:seal,how:hw});
+    if(nw){show(seal?'ok':'warn',(seal?'✔ ':'⚠ ')+esc(pn||it[3])+'　'+(seal?'未拆封，帶入 IPS 重量 '+fmt(w)+' kg':'重量未確認，之後請補確認'));beep(seal);ci=document.querySelector('[data-f="c-'+f+'"]');if(ci)ci.focus();return}
     var r=resOf(it,w,pn),note2=U(it[1])!==U(loc)?'<br><span class="mute">帳面儲位：'+esc(it[1]||'未設')+'</span>':'';
     if(/不同/.test(r)){show('warn','⚠ '+esc(pn||it[3])+'　'+fmt(w)+' kg'+(pn?'，鋼捲編號與帳面 '+esc(it[3])+' 不同（已記錄現場編號）':'')+(/重量不同/.test(r)?'，與帳面 '+fmt(book(it))+' kg 不同，請再確認':'')+note2);beep(false)}
     else{show('ok','✔ '+esc(it[3])+'　'+fmt(w)+' kg'+note2);beep(true)}
@@ -329,7 +340,7 @@ function coilAdd(loc){
     var ej=exFind(q);
     if(ej>=0){if(!confirm('「'+q+'」已登錄為盤盈（'+fmt(N(C.extra[ej][4]))+' kg）。要改成 '+fmt(w)+' kg 嗎？')){ci.focus();return}}
     else if(!confirm('帳上查無「'+q+'」，要登錄為盤盈嗎？')){ci.focus();return}
-    clr();push({q:q,m:'s',loc:loc,w:w,note:note,uid:ej>=0?C.extra[ej][0]:uid(),how:BC_RE.test(q)?'掃描':'輸入'});show('plus','➕ 盤盈　'+esc(q)+'　'+fmt(w)+' kg');beep(false);
+    clr();push({q:q,m:'s',loc:loc,w:nw?null:w,note:note+(nw?(note?'；':'')+'看不到重量':''),uid:ej>=0?C.extra[ej][0]:uid(),how:BC_RE.test(q)?'掃描':'輸入'});show('plus','➕ 盤盈　'+esc(q)+'　'+fmt(w)+' kg');beep(false);
   }
   var c2=document.querySelector('[data-f="c-'+f+'"]');if(c2)c2.focus();
 }
@@ -406,7 +417,7 @@ $('cv').addEventListener('click',function(e){
   if((a=t.getAttribute('data-cadd'))!=null)return coilAdd(a);
 });
 $('cv').addEventListener('input',function(e){var f=e.target.getAttribute('data-f')||'';if(f.indexOf('c-')===0&&!e.target.value){e.target.removeAttribute('data-how');e.target.removeAttribute('data-k')}});
-$('cv').addEventListener('change',function(e){if(e.target.getAttribute('data-sb')){VIEW.showBook[VIEW.z]=e.target.checked;render()}});
+$('cv').addEventListener('change',function(e){var ff=e.target.getAttribute('data-f')||'';if(/^(nw|sl)-/.test(ff)){nwUI(ff.slice(3));return}if(e.target.getAttribute('data-sb')){VIEW.showBook[VIEW.z]=e.target.checked;render()}});
 $('cv').addEventListener('keydown',function(e){
   if(e.key!=='Enter'&&e.keyCode!==13)return;var t=e.target,f=t.getAttribute('data-f')||'';e.preventDefault();
   if(f.indexOf('c-')===0){scanToCoil(t);var w=document.querySelector('[data-f="cw-'+f.slice(2)+'"]');if(w)w.focus();return}
